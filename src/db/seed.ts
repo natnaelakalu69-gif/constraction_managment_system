@@ -59,6 +59,7 @@ export async function seedDatabase() {
   const demoUsers = [
     {
       name: "Marcus Vance",
+      username: "admin",
       email: "admin@buildcore.io",
       role: "Super Admin",
       phone: "+1 (512) 555-0101",
@@ -66,6 +67,7 @@ export async function seedDatabase() {
     },
     {
       name: "Elena Rostova",
+      username: "pm",
       email: "pm@buildcore.io",
       role: "Project Manager",
       phone: "+1 (512) 555-0102",
@@ -73,6 +75,7 @@ export async function seedDatabase() {
     },
     {
       name: "David Chen",
+      username: "hr",
       email: "hr@buildcore.io",
       role: "HR Manager",
       phone: "+1 (512) 555-0103",
@@ -80,6 +83,7 @@ export async function seedDatabase() {
     },
     {
       name: "Sarah Al-Mansoor",
+      username: "store",
       email: "store@buildcore.io",
       role: "Store Manager",
       phone: "+1 (512) 555-0104",
@@ -87,6 +91,7 @@ export async function seedDatabase() {
     },
     {
       name: "Robert Okafor",
+      username: "finance",
       email: "finance@buildcore.io",
       role: "Finance Manager",
       phone: "+1 (512) 555-0105",
@@ -94,6 +99,7 @@ export async function seedDatabase() {
     },
     {
       name: "Clara Jensen",
+      username: "procurement",
       email: "procurement@buildcore.io",
       role: "Procurement Officer",
       phone: "+1 (512) 555-0106",
@@ -101,6 +107,7 @@ export async function seedDatabase() {
     },
     {
       name: "Mateo Silva",
+      username: "engineer",
       email: "engineer@buildcore.io",
       role: "Site Engineer",
       phone: "+1 (512) 555-0107",
@@ -108,6 +115,7 @@ export async function seedDatabase() {
     },
     {
       name: "Hannah Brooks",
+      username: "viewer",
       email: "viewer@buildcore.io",
       role: "Viewer",
       phone: "+1 (512) 555-0108",
@@ -122,6 +130,7 @@ export async function seedDatabase() {
       .insert(users)
       .values({
         name: u.name,
+        username: u.username,
         email: u.email,
         passwordHash: defaultHash,
         roleId,

@@ -10,6 +10,13 @@ import { parsePositiveInt } from "@/lib/format";
 
 const patchUserSchema = z.object({
   name: z.string().trim().min(2).max(120).optional(),
+  username: z
+    .string()
+    .trim()
+    .min(3)
+    .max(50)
+    .regex(/^[a-zA-Z0-9._-]+$/, "Invalid username format")
+    .optional(),
   roleId: z.coerce.number().int().positive().optional(),
   phone: z.string().trim().max(50).optional(),
   jobTitle: z.string().trim().max(120).optional(),
@@ -48,6 +55,7 @@ export async function PATCH(
     const d = parsed.data;
     const patch: Partial<typeof users.$inferInsert> = {};
     if (d.name !== undefined) patch.name = d.name;
+    if (d.username !== undefined) patch.username = d.username.toLowerCase();
     if (d.roleId !== undefined) patch.roleId = d.roleId;
     if (d.phone !== undefined) patch.phone = d.phone;
     if (d.jobTitle !== undefined) patch.jobTitle = d.jobTitle;
@@ -61,6 +69,7 @@ export async function PATCH(
       .returning({
         id: users.id,
         name: users.name,
+        username: users.username,
         email: users.email,
         roleId: users.roleId,
         isActive: users.isActive,

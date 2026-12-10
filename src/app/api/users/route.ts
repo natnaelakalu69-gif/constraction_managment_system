@@ -11,6 +11,15 @@ export const dynamic = "force-dynamic";
 
 const createUserSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(120),
+  username: z
+    .string()
+    .trim()
+    .min(3, "Username must be at least 3 characters")
+    .max(50)
+    .regex(
+      /^[a-zA-Z0-9._-]+$/,
+      "Username may only contain letters, numbers, dots, dashes, and underscores"
+    ),
   email: z.string().trim().email("Valid email required").max(150),
   password: z.string().min(8, "Password must be at least 8 characters").max(128),
   roleId: z.coerce.number().int().positive("Role is required"),
@@ -29,6 +38,7 @@ export async function GET() {
         .select({
           id: users.id,
           name: users.name,
+          username: users.username,
           email: users.email,
           roleId: users.roleId,
           roleName: roles.name,
@@ -77,6 +87,7 @@ export async function POST(req: NextRequest) {
       .insert(users)
       .values({
         name: d.name,
+        username: d.username.toLowerCase(),
         email: d.email.toLowerCase(),
         passwordHash,
         roleId: d.roleId,
@@ -87,6 +98,7 @@ export async function POST(req: NextRequest) {
       .returning({
         id: users.id,
         name: users.name,
+        username: users.username,
         email: users.email,
         roleId: users.roleId,
         phone: users.phone,

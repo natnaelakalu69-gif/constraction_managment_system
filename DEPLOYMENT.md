@@ -31,7 +31,7 @@ npm install
 npx drizzle-kit push --force
 npx tsx src/db/seed.ts
 ```
-*(After initial deployment, change the default `Admin@1234` password for `admin@buildcore.io` or create your production Super Admin account via `/users`.)*
+*(After initial deployment, change the default `Admin@1234` password for the `admin` username or create your production Super Admin account via `/users`.)*
 
 ## 5. Deploy Option A — Vercel / Railway (Recommended)
 1. Push the repository to GitHub.

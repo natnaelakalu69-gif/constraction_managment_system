@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { eq } from "drizzle-orm";
+import { eq, or } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { roles, users } from "@/db/schema";
@@ -8,7 +8,7 @@ import { attachSessionCookie, signSessionToken } from "@/lib/auth";
 import { handleApiError } from "@/lib/api-helpers";
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Valid email address is required"),
+  username: z.string().trim().min(1, "Username is required").max(150),
   password: z.string().min(1, "Password is required"),
 });
 
@@ -23,11 +23,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const email = parsed.data.email.toLowerCase();
+    const identifier = parsed.data.username.toLowerCase();
     const rows = await db
       .select({
         id: users.id,
         name: users.name,
+        username: users.username,
         email: users.email,
         passwordHash: users.passwordHash,
         phone: users.phone,
@@ -39,13 +40,13 @@ export async function POST(req: NextRequest) {
       })
       .from(users)
       .innerJoin(roles, eq(users.roleId, roles.id))
-      .where(eq(users.email, email))
+      .where(or(eq(users.username, identifier), eq(users.email, identifier)))
       .limit(1);
 
     const user = rows[0];
     if (!user) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: "Invalid username or password." },
         { status: 401 }
       );
     }
@@ -60,7 +61,7 @@ export async function POST(req: NextRequest) {
     const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
     if (!valid) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: "Invalid username or password." },
         { status: 401 }
       );
     }
@@ -75,6 +76,7 @@ export async function POST(req: NextRequest) {
       user: {
         id: user.id,
         name: user.name,
+        username: user.username,
         email: user.email,
         phone: user.phone ?? "",
         jobTitle: user.jobTitle ?? user.roleName,

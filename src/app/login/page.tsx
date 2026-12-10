@@ -15,21 +15,22 @@ import {
 } from "lucide-react";
 
 const DEMO_ACCOUNTS = [
-  { role: "Super Admin", email: "admin@buildcore.io" },
-  { role: "Project Manager", email: "pm@buildcore.io" },
-  { role: "HR Manager", email: "hr@buildcore.io" },
-  { role: "Store Manager", email: "store@buildcore.io" },
-  { role: "Finance Manager", email: "finance@buildcore.io" },
-  { role: "Procurement Officer", email: "procurement@buildcore.io" },
-  { role: "Site Engineer", email: "engineer@buildcore.io" },
-  { role: "Viewer", email: "viewer@buildcore.io" },
+  { role: "Super Admin", username: "admin" },
+  { role: "Project Manager", username: "pm" },
+  { role: "HR Manager", username: "hr" },
+  { role: "Store Manager", username: "store" },
+  { role: "Finance Manager", username: "finance" },
+  { role: "Procurement Officer", username: "procurement" },
+  { role: "Site Engineer", username: "engineer" },
+  { role: "Viewer", username: "viewer" },
 ];
 
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("admin@buildcore.io");
+  const [username, setUsername] = useState("admin");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("Admin@1234");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -41,7 +42,9 @@ export default function LoginPage() {
     try {
       const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/register";
       const payload =
-        mode === "login" ? { email, password } : { name, email, password };
+        mode === "login"
+          ? { username, password }
+          : { name, username, email, password };
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -61,9 +64,9 @@ export default function LoginPage() {
     }
   }
 
-  async function quickSignIn(demoEmail: string) {
+  async function quickSignIn(demoUsername: string) {
     setMode("login");
-    setEmail(demoEmail);
+    setUsername(demoUsername);
     setPassword("Admin@1234");
     setError("");
     setLoading(true);
@@ -71,7 +74,7 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: demoEmail, password: "Admin@1234" }),
+        body: JSON.stringify({ username: demoUsername, password: "Admin@1234" }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -193,20 +196,39 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Work Email
+                Username
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
-                  type="email"
+                  type="text"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@buildcore.io"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="admin"
                   className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                 />
               </div>
             </div>
+
+            {mode === "register" && (
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Work Email
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                  />
+                </div>
+              </div>
+            )}
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
@@ -249,6 +271,7 @@ export default function LoginPage() {
                     setMode("register");
                     setError("");
                     setEmail("");
+                    setUsername("");
                     setPassword("");
                   }}
                   className="font-semibold text-amber-700 hover:underline cursor-pointer"
@@ -264,7 +287,8 @@ export default function LoginPage() {
                   onClick={() => {
                     setMode("login");
                     setError("");
-                    setEmail("admin@buildcore.io");
+                    setUsername("admin");
+                    setEmail("");
                     setPassword("Admin@1234");
                   }}
                   className="font-semibold text-amber-700 hover:underline cursor-pointer"
@@ -283,10 +307,10 @@ export default function LoginPage() {
             <div className="mt-3 grid grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map((acct) => (
                 <button
-                  key={acct.email}
+                  key={acct.username}
                   type="button"
                   disabled={loading}
-                  onClick={() => quickSignIn(acct.email)}
+                  onClick={() => quickSignIn(acct.username)}
                   className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-amber-400 hover:bg-amber-50 hover:text-slate-900 transition cursor-pointer"
                 >
                   <span className="truncate">{acct.role}</span>

@@ -18,6 +18,7 @@ function getSecretKey(): Uint8Array {
 export interface AuthUser {
   id: number;
   name: string;
+  username: string;
   email: string;
   phone: string;
   jobTitle: string;
@@ -75,6 +76,7 @@ export async function getUserFromToken(token: string | undefined): Promise<AuthU
       .select({
         id: users.id,
         name: users.name,
+        username: users.username,
         email: users.email,
         phone: users.phone,
         jobTitle: users.jobTitle,
@@ -94,6 +96,7 @@ export async function getUserFromToken(token: string | undefined): Promise<AuthU
     return {
       id: row.id,
       name: row.name,
+      username: row.username,
       email: row.email,
       phone: row.phone ?? "",
       jobTitle: row.jobTitle ?? row.roleName,

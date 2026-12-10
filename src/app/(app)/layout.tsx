@@ -31,6 +31,7 @@ export default async function AuthenticatedLayout({
       user={{
         id: user.id,
         name: user.name,
+        username: user.username,
         email: user.email,
         phone: user.phone,
         jobTitle: user.jobTitle,

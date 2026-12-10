@@ -22,6 +22,7 @@ import { getInitials } from "@/lib/format";
 interface UserRow {
   id: number;
   name: string;
+  username: string;
   email: string;
   roleId: number;
   roleName: string;
@@ -59,6 +60,7 @@ export default function UsersPage() {
 
   const [form, setForm] = useState({
     name: "",
+    username: "",
     email: "",
     password: "",
     roleId: "",
@@ -168,6 +170,7 @@ export default function UsersPage() {
       setUserModal(false);
       setForm({
         name: "",
+        username: "",
         email: "",
         password: "",
         roleId: "",
@@ -217,7 +220,7 @@ export default function UsersPage() {
   }
 
   async function deleteUser(u: UserRow) {
-    if (!confirm(`Delete user account "${u.email}"?`)) return;
+    if (!confirm(`Delete user account "${u.username}"?`)) return;
     const res = await fetch(`/api/users/${u.id}`, { method: "DELETE" });
     const data = await res.json();
     if (!res.ok) {
@@ -240,6 +243,7 @@ export default function UsersPage() {
               onClick={() => {
                 setForm({
                   name: "",
+                  username: "",
                   email: "",
                   password: "",
                   roleId: roles[1] ? String(roles[1].id) : String(roles[0]?.id ?? ""),
@@ -304,7 +308,7 @@ export default function UsersPage() {
                       </div>
                       <div>
                         <p className="font-semibold text-slate-900">{u.name}</p>
-                        <p className="text-xs text-slate-500">{u.email}</p>
+                        <p className="text-xs text-slate-500">@{u.username}</p>
                       </div>
                     </div>
                   </td>
@@ -482,6 +486,17 @@ export default function UsersPage() {
                 className={inputCls}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Username *</label>
+              <input
+                required
+                minLength={3}
+                className={inputCls}
+                value={form.username}
+                onChange={(e) => setForm({ ...form, username: e.target.value })}
+                placeholder="e.g. jsmith"
               />
             </div>
             <div>

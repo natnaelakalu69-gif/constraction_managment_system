@@ -34,6 +34,7 @@ import { getInitials } from "@/lib/format";
 export interface ShellUser {
   id: number;
   name: string;
+  username: string;
   email: string;
   phone: string;
   jobTitle: string;
