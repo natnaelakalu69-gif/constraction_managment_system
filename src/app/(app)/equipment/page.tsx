@@ -1,0 +1,770 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  Wrench,
+  CheckCircle2,
+  AlertTriangle,
+  Gauge,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import { useSession } from "@/components/AppShell";
+import {
+  AccessDenied,
+  KpiCard,
+  LoadingSkeleton,
+  Modal,
+  PageHeader,
+  StatusBadge,
+  ToastBanner,
+  btnPrimary,
+  btnSecondary,
+  inputCls,
+  labelCls,
+} from "@/components/ui";
+import { formatCurrency, formatDate, formatNumber, todayIsoDate } from "@/lib/format";
+
+interface EquipmentRow {
+  id: number;
+  assetCode: string;
+  name: string;
+  category: string;
+  model: string | null;
+  serialNumber: string | null;
+  status: "Available" | "Allocated" | "Maintenance" | "Retired";
+  projectId: number | null;
+  projectName: string | null;
+  operatorName: string | null;
+  usageHours: string;
+  dailyCost: string;
+  lastMaintenanceDate: string | null;
+  nextMaintenanceDate: string | null;
+}
+
+interface MaintRow {
+  id: number;
+  assetCode: string;
+  equipmentName: string;
+  serviceType: string;
+  description: string;
+  cost: string;
+  performedBy: string;
+  serviceDate: string;
+  nextDueDate: string | null;
+  status: string;
+}
+
+export default function EquipmentPage() {
+  const { can, currencySymbol: sym } = useSession();
+  const canRead = can("equipment", "read");
+  const canWrite = can("equipment", "write");
+  const canDelete = can("equipment", "delete");
+
+  const [tab, setTab] = useState<"fleet" | "maintenance">("fleet");
+  const [equipment, setEquipment] = useState<EquipmentRow[]>([]);
+  const [maintenance, setMaintenance] = useState<MaintRow[]>([]);
+  const [projects, setProjects] = useState<Array<{ id: number; name: string }>>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  const [eqModal, setEqModal] = useState(false);
+  const [eqForm, setEqForm] = useState({
+    name: "",
+    category: "Heavy Machinery",
+    model: "",
+    serialNumber: "",
+    projectId: "",
+    operatorName: "",
+    usageHours: "0",
+    dailyCost: "450",
+    nextMaintenanceDate: "",
+  });
+
+  const [allocModal, setAllocModal] = useState<EquipmentRow | null>(null);
+  const [allocForm, setAllocForm] = useState({
+    projectId: "",
+    operatorName: "",
+    status: "Allocated" as EquipmentRow["status"],
+    addUsageHours: "0",
+  });
+
+  const [maintModal, setMaintModal] = useState(false);
+  const [maintForm, setMaintForm] = useState({
+    equipmentId: "",
+    serviceType: "Preventive",
+    description: "",
+    cost: "850",
+    performedBy: "Central Fleet Workshop",
+    serviceDate: todayIsoDate(),
+    status: "Completed",
+  });
+
+  const loadData = useCallback(async () => {
+    if (!canRead) {
+      setLoading(false);
+      return;
+    }
+    try {
+      const res = await fetch("/api/equipment");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to load equipment");
+      setEquipment(data.equipment ?? []);
+      setMaintenance(data.maintenance ?? []);
+      setProjects(data.projects ?? []);
+    } catch (err) {
+      setToast({
+        type: "error",
+        message: err instanceof Error ? err.message : "Error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [canRead]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  if (!canRead) return <AccessDenied moduleName="Equipment Management" />;
+  if (loading) return <LoadingSkeleton />;
+
+  async function saveEquipment(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/equipment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...eqForm,
+          projectId: eqForm.projectId ? Number(eqForm.projectId) : null,
+          status: eqForm.projectId ? "Allocated" : "Available",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Registration failed");
+      setEqModal(false);
+      setToast({ type: "success", message: "Equipment registered." });
+      await loadData();
+    } catch (err) {
+      setToast({
+        type: "error",
+        message: err instanceof Error ? err.message : "Error",
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveAllocation(e: React.FormEvent) {
+    e.preventDefault();
+    if (!allocModal) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/equipment/${allocModal.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectId:
+            allocForm.status === "Available" || !allocForm.projectId
+              ? null
+              : Number(allocForm.projectId),
+          operatorName: allocForm.operatorName,
+          status: allocForm.status,
+          addUsageHours: Number(allocForm.addUsageHours || 0),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Update failed");
+      setAllocModal(null);
+      setToast({ type: "success", message: "Equipment allocation updated." });
+      await loadData();
+    } catch (err) {
+      setToast({
+        type: "error",
+        message: err instanceof Error ? err.message : "Error",
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveMaintenance(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/equipment/maintenance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...maintForm,
+          equipmentId: Number(maintForm.equipmentId),
+          cost: Number(maintForm.cost),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Save failed");
+      setMaintModal(false);
+      setToast({ type: "success", message: "Maintenance record logged." });
+      await loadData();
+    } catch (err) {
+      setToast({
+        type: "error",
+        message: err instanceof Error ? err.message : "Error",
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function deleteEquipment(id: number, name: string) {
+    if (!confirm(`Delete equipment "${name}"?`)) return;
+    const res = await fetch(`/api/equipment/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setToast({ type: "success", message: "Equipment removed." });
+      await loadData();
+    }
+  }
+
+  const available = equipment.filter((e) => e.status === "Available").length;
+  const allocated = equipment.filter((e) => e.status === "Allocated").length;
+  const inMaint = equipment.filter((e) => e.status === "Maintenance").length;
+  const totalHours = equipment.reduce((s, e) => s + Number(e.usageHours || 0), 0);
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Equipment & Fleet Management"
+        subtitle="Register machinery, allocate assets to construction sites, log usage hours, and track maintenance."
+        actions={
+          canWrite ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setMaintForm({
+                    equipmentId: equipment[0] ? String(equipment[0].id) : "",
+                    serviceType: "Preventive",
+                    description: "",
+                    cost: "850",
+                    performedBy: "Central Fleet Workshop",
+                    serviceDate: todayIsoDate(),
+                    status: "Completed",
+                  });
+                  setMaintModal(true);
+                }}
+                className={btnSecondary}
+              >
+                <Wrench className="h-4 w-4 text-amber-600" />
+                Log Maintenance
+              </button>
+              <button
+                type="button"
+                onClick={() => setEqModal(true)}
+                className={btnPrimary}
+              >
+                <Plus className="h-4 w-4" />
+                Register Equipment
+              </button>
+            </>
+          ) : undefined
+        }
+      />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
+          title="Available Assets"
+          value={available}
+          subtitle={`Out of ${equipment.length} total units`}
+          icon={<CheckCircle2 className="h-5 w-5" />}
+          tone="emerald"
+        />
+        <KpiCard
+          title="Allocated on Site"
+          value={allocated}
+          subtitle="Active project deployments"
+          icon={<Wrench className="h-5 w-5" />}
+          tone="sky"
+        />
+        <KpiCard
+          title="In Maintenance"
+          value={inMaint}
+          subtitle="Workshop service or repair"
+          icon={<AlertTriangle className="h-5 w-5" />}
+          tone={inMaint > 0 ? "amber" : "emerald"}
+        />
+        <KpiCard
+          title="Cumulative Usage"
+          value={`${formatNumber(totalHours)} hrs`}
+          subtitle="Fleet meter total"
+          icon={<Gauge className="h-5 w-5" />}
+          tone="slate"
+        />
+      </div>
+
+      <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-xs">
+        <button
+          type="button"
+          onClick={() => setTab("fleet")}
+          className={`rounded-md px-4 py-1.5 text-xs font-semibold cursor-pointer ${
+            tab === "fleet"
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          Equipment Fleet ({equipment.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("maintenance")}
+          className={`rounded-md px-4 py-1.5 text-xs font-semibold cursor-pointer ${
+            tab === "maintenance"
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          Maintenance Records ({maintenance.length})
+        </button>
+      </div>
+
+      {tab === "fleet" ? (
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Asset</th>
+                <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Site Allocation</th>
+                <th className="px-4 py-3 text-right">Usage Hours</th>
+                <th className="px-4 py-3 text-right">Daily Rate</th>
+                <th className="px-4 py-3">Next Service</th>
+                <th className="px-4 py-3">Status</th>
+                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {equipment.map((eq) => (
+                <tr key={eq.id} className="hover:bg-slate-50/70">
+                  <td className="px-4 py-3">
+                    <p className="font-semibold text-slate-900">{eq.name}</p>
+                    <p className="text-xs text-slate-500 tabular-nums">
+                      {eq.assetCode} {eq.model ? `· ${eq.model}` : ""}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3 text-slate-600">{eq.category}</td>
+                  <td className="px-4 py-3">
+                    <p className="text-slate-800 font-medium">
+                      {eq.projectName || "Central Yard"}
+                    </p>
+                    <p className="text-xs text-slate-400">
+                      Operator: {eq.operatorName || "Unassigned"}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                    {formatNumber(eq.usageHours)} h
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums text-slate-700">
+                    {formatCurrency(eq.dailyCost, sym)}/d
+                  </td>
+                  <td className="px-4 py-3 text-xs tabular-nums text-slate-600">
+                    {formatDate(eq.nextMaintenanceDate)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusBadge status={eq.status} />
+                  </td>
+                  {canWrite && (
+                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAllocModal(eq);
+                          setAllocForm({
+                            projectId: eq.projectId ? String(eq.projectId) : "",
+                            operatorName: eq.operatorName || "",
+                            status: eq.status,
+                            addUsageHours: "0",
+                          });
+                        }}
+                        className="mr-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-amber-500 hover:bg-amber-50 cursor-pointer"
+                      >
+                        Allocate / Log Hrs
+                      </button>
+                      {canDelete && (
+                        <button
+                          type="button"
+                          onClick={() => deleteEquipment(eq.id, eq.name)}
+                          className="inline-flex rounded-md p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Equipment</th>
+                <th className="px-4 py-3">Service Type</th>
+                <th className="px-4 py-3">Description</th>
+                <th className="px-4 py-3">Performed By</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3 text-right">Cost</th>
+                <th className="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {maintenance.map((m) => (
+                <tr key={m.id} className="hover:bg-slate-50/70">
+                  <td className="px-4 py-3">
+                    <p className="font-semibold text-slate-900">
+                      {m.equipmentName}
+                    </p>
+                    <p className="text-xs text-slate-500">{m.assetCode}</p>
+                  </td>
+                  <td className="px-4 py-3 font-medium text-amber-700">
+                    {m.serviceType}
+                  </td>
+                  <td className="px-4 py-3 text-slate-600 max-w-xs truncate">
+                    {m.description}
+                  </td>
+                  <td className="px-4 py-3 text-slate-600">{m.performedBy}</td>
+                  <td className="px-4 py-3 text-xs tabular-nums">
+                    {formatDate(m.serviceDate)}
+                  </td>
+                  <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                    {formatCurrency(m.cost, sym)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusBadge status={m.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Register Equipment Modal */}
+      <Modal
+        open={eqModal}
+        title="Register Equipment Asset"
+        onClose={() => setEqModal(false)}
+      >
+        <form onSubmit={saveEquipment} className="space-y-4">
+          <div>
+            <label className={labelCls}>Equipment Name *</label>
+            <input
+              required
+              className={inputCls}
+              value={eqForm.name}
+              onChange={(e) => setEqForm({ ...eqForm, name: e.target.value })}
+              placeholder="e.g., Komatsu PC210 Excavator"
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelCls}>Category</label>
+              <select
+                className={inputCls}
+                value={eqForm.category}
+                onChange={(e) =>
+                  setEqForm({ ...eqForm, category: e.target.value })
+                }
+              >
+                <option>Heavy Machinery</option>
+                <option>Cranes</option>
+                <option>Concrete</option>
+                <option>Transport</option>
+                <option>Power Tools</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Model</label>
+              <input
+                className={inputCls}
+                value={eqForm.model}
+                onChange={(e) => setEqForm({ ...eqForm, model: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Serial Number</label>
+              <input
+                className={inputCls}
+                value={eqForm.serialNumber}
+                onChange={(e) =>
+                  setEqForm({ ...eqForm, serialNumber: e.target.value })
+                }
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Daily Operating Cost ({sym})</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                className={inputCls}
+                value={eqForm.dailyCost}
+                onChange={(e) =>
+                  setEqForm({ ...eqForm, dailyCost: e.target.value })
+                }
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Initial Project Allocation</label>
+              <select
+                className={inputCls}
+                value={eqForm.projectId}
+                onChange={(e) =>
+                  setEqForm({ ...eqForm, projectId: e.target.value })
+                }
+              >
+                <option value="">Available in Central Yard</option>
+                {projects.map((p) => (
+                  <option key={p.id} value={String(p.id)}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Next Service Date</label>
+              <input
+                type="date"
+                className={inputCls}
+                value={eqForm.nextMaintenanceDate}
+                onChange={(e) =>
+                  setEqForm({ ...eqForm, nextMaintenanceDate: e.target.value })
+                }
+              />
+            </div>
+          </div>
+          <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+            <button
+              type="button"
+              onClick={() => setEqModal(false)}
+              className={btnSecondary}
+            >
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className={btnPrimary}>
+              Register Asset
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Allocate / Usage Modal */}
+      <Modal
+        open={Boolean(allocModal)}
+        title={`Manage ${allocModal?.name ?? "Equipment"}`}
+        onClose={() => setAllocModal(null)}
+      >
+        <form onSubmit={saveAllocation} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelCls}>Availability Status</label>
+              <select
+                className={inputCls}
+                value={allocForm.status}
+                onChange={(e) =>
+                  setAllocForm({
+                    ...allocForm,
+                    status: e.target.value as EquipmentRow["status"],
+                  })
+                }
+              >
+                <option value="Available">Available</option>
+                <option value="Allocated">Allocated</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Retired">Retired</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Assigned Project</label>
+              <select
+                className={inputCls}
+                value={allocForm.projectId}
+                onChange={(e) =>
+                  setAllocForm({ ...allocForm, projectId: e.target.value })
+                }
+              >
+                <option value="">Central Yard (Unassigned)</option>
+                {projects.map((p) => (
+                  <option key={p.id} value={String(p.id)}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Assigned Operator</label>
+              <input
+                className={inputCls}
+                value={allocForm.operatorName}
+                onChange={(e) =>
+                  setAllocForm({ ...allocForm, operatorName: e.target.value })
+                }
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Add Usage Hours</label>
+              <input
+                type="number"
+                min="0"
+                step="0.5"
+                className={inputCls}
+                value={allocForm.addUsageHours}
+                onChange={(e) =>
+                  setAllocForm({ ...allocForm, addUsageHours: e.target.value })
+                }
+              />
+            </div>
+          </div>
+          <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+            <button
+              type="button"
+              onClick={() => setAllocModal(null)}
+              className={btnSecondary}
+            >
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className={btnPrimary}>
+              Save Update
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Maintenance Modal */}
+      <Modal
+        open={maintModal}
+        title="Log Maintenance Record"
+        onClose={() => setMaintModal(false)}
+      >
+        <form onSubmit={saveMaintenance} className="space-y-4">
+          <div>
+            <label className={labelCls}>Equipment *</label>
+            <select
+              required
+              className={inputCls}
+              value={maintForm.equipmentId}
+              onChange={(e) =>
+                setMaintForm({ ...maintForm, equipmentId: e.target.value })
+              }
+            >
+              {equipment.map((eq) => (
+                <option key={eq.id} value={String(eq.id)}>
+                  {eq.assetCode} — {eq.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelCls}>Service Type</label>
+              <select
+                className={inputCls}
+                value={maintForm.serviceType}
+                onChange={(e) =>
+                  setMaintForm({ ...maintForm, serviceType: e.target.value })
+                }
+              >
+                <option>Preventive</option>
+                <option>Repair</option>
+                <option>Inspection</option>
+                <option>Overhaul</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Status</label>
+              <select
+                className={inputCls}
+                value={maintForm.status}
+                onChange={(e) =>
+                  setMaintForm({ ...maintForm, status: e.target.value })
+                }
+              >
+                <option>Completed</option>
+                <option>In Progress</option>
+                <option>Scheduled</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Service Cost ({sym})</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                className={inputCls}
+                value={maintForm.cost}
+                onChange={(e) =>
+                  setMaintForm({ ...maintForm, cost: e.target.value })
+                }
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Service Date</label>
+              <input
+                type="date"
+                required
+                className={inputCls}
+                value={maintForm.serviceDate}
+                onChange={(e) =>
+                  setMaintForm({ ...maintForm, serviceDate: e.target.value })
+                }
+              />
+            </div>
+          </div>
+          <div>
+            <label className={labelCls}>Performed By</label>
+            <input
+              className={inputCls}
+              value={maintForm.performedBy}
+              onChange={(e) =>
+                setMaintForm({ ...maintForm, performedBy: e.target.value })
+              }
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Work Description *</label>
+            <textarea
+              rows={2}
+              required
+              className={inputCls}
+              value={maintForm.description}
+              onChange={(e) =>
+                setMaintForm({ ...maintForm, description: e.target.value })
+              }
+            />
+          </div>
+          <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+            <button
+              type="button"
+              onClick={() => setMaintModal(false)}
+              className={btnSecondary}
+            >
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className={btnPrimary}>
+              Log Record
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      <ToastBanner toast={toast} onClose={() => setToast(null)} />
+    </div>
+  );
+}

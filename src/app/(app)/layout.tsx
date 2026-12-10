@@ -1,0 +1,51 @@
+import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
+import { count, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { companySettings, notifications } from "@/db/schema";
+import { getCurrentUser } from "@/lib/auth";
+import { AppShell } from "@/components/AppShell";
+
+export const dynamic = "force-dynamic";
+
+export default async function AuthenticatedLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const [[settingsRow], [unreadRow]] = await Promise.all([
+    db.select().from(companySettings).limit(1),
+    db
+      .select({ value: count() })
+      .from(notifications)
+      .where(eq(notifications.isRead, false)),
+  ]);
+
+  return (
+    <AppShell
+      user={{
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        jobTitle: user.jobTitle,
+        roleId: user.roleId,
+        roleName: user.roleName,
+        permissions: user.permissions,
+      }}
+      settings={{
+        companyName: settingsRow?.companyName ?? "BuildCore Construction Group",
+        currency: settingsRow?.currency ?? "USD",
+        currencySymbol: settingsRow?.currencySymbol ?? "$",
+      }}
+      initialUnreadCount={unreadRow?.value ?? 0}
+    >
+      {children}
+    </AppShell>
+  );
+}
