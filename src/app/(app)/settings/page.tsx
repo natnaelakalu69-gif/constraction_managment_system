@@ -36,8 +36,8 @@ export default function SettingsPage() {
     phone: "",
     email: "operations@buildcore.io",
     website: "",
-    currency: "USD",
-    currencySymbol: "$",
+    currency: "ETB",
+    currencySymbol: "Br ",
     fiscalYearStart: "January",
     standardWorkHours: 8,
     overtimeMultiplier: "1.50",
@@ -61,8 +61,8 @@ export default function SettingsPage() {
             phone: d.settings.phone ?? "",
             email: d.settings.email ?? "",
             website: d.settings.website ?? "",
-            currency: d.settings.currency ?? "USD",
-            currencySymbol: d.settings.currencySymbol ?? "$",
+            currency: d.settings.currency ?? "ETB",
+            currencySymbol: d.settings.currencySymbol ?? "Br ",
             fiscalYearStart: d.settings.fiscalYearStart ?? "January",
             standardWorkHours: Number(d.settings.standardWorkHours ?? 8),
             overtimeMultiplier: String(d.settings.overtimeMultiplier ?? "1.50"),
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                   setForm({
                     ...form,
                     currency: e.target.value,
-                    currencySymbol: map[e.target.value] ?? "$",
+                    currencySymbol: map[e.target.value] ?? "Br ",
                   });
                 }}
               >

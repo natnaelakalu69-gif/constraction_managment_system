@@ -367,7 +367,7 @@ export function AppShell({
       value={{
         user,
         settings,
-        currencySymbol: settings.currencySymbol || "$",
+        currencySymbol: settings.currencySymbol || "Br ",
         can,
       }}
     >

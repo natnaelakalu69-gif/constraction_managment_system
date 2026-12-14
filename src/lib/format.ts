@@ -1,6 +1,6 @@
 export function formatCurrency(
   value: number | string | null | undefined,
-  symbol = "$"
+  symbol = "Br "
 ): string {
   const num = Number(value ?? 0);
   if (!Number.isFinite(num)) return `${symbol}0.00`;
@@ -12,7 +12,7 @@ export function formatCurrency(
 
 export function formatCompactCurrency(
   value: number | string | null | undefined,
-  symbol = "$"
+  symbol = "Br "
 ): string {
   const num = Number(value ?? 0);
   if (!Number.isFinite(num)) return `${symbol}0`;
