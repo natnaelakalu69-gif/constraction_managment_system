@@ -5,6 +5,11 @@ import { Save, Database, Server, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/components/AppShell";
 import {
+  DEFAULT_CURRENCY,
+  DEFAULT_CURRENCY_SYMBOL,
+  resolveCurrencySymbol,
+} from "@/lib/format";
+import {
   AccessDenied,
   LoadingSkeleton,
   PageHeader,
@@ -36,8 +41,8 @@ export default function SettingsPage() {
     phone: "",
     email: "operations@buildcore.io",
     website: "",
-    currency: "ETB",
-    currencySymbol: "Br ",
+    currency: DEFAULT_CURRENCY,
+    currencySymbol: DEFAULT_CURRENCY_SYMBOL,
     fiscalYearStart: "January",
     standardWorkHours: 8,
     overtimeMultiplier: "1.50",
@@ -61,8 +66,11 @@ export default function SettingsPage() {
             phone: d.settings.phone ?? "",
             email: d.settings.email ?? "",
             website: d.settings.website ?? "",
-            currency: d.settings.currency ?? "ETB",
-            currencySymbol: d.settings.currencySymbol ?? "Br ",
+            currency:
+              d.settings.currency === "USD" || !d.settings.currency
+                ? DEFAULT_CURRENCY
+                : d.settings.currency,
+            currencySymbol: resolveCurrencySymbol(d.settings.currencySymbol),
             fiscalYearStart: d.settings.fiscalYearStart ?? "January",
             standardWorkHours: Number(d.settings.standardWorkHours ?? 8),
             overtimeMultiplier: String(d.settings.overtimeMultiplier ?? "1.50"),
@@ -210,21 +218,19 @@ export default function SettingsPage() {
                 value={form.currency}
                 onChange={(e) => {
                   const map: Record<string, string> = {
-                    USD: "$",
                     EUR: "€",
                     GBP: "£",
                     AED: "AED ",
-                    ETB: "Br ",
+                    ETB: DEFAULT_CURRENCY_SYMBOL,
                     SAR: "SAR ",
                   };
                   setForm({
                     ...form,
                     currency: e.target.value,
-                    currencySymbol: map[e.target.value] ?? "Br ",
+                    currencySymbol: map[e.target.value] ?? DEFAULT_CURRENCY_SYMBOL,
                   });
                 }}
               >
-                <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
                 <option value="GBP">GBP (£)</option>
                 <option value="AED">AED</option>

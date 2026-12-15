@@ -469,7 +469,7 @@ export const companySettings = pgTable("company_settings", {
   email: text("email").default("operations@buildcore.io"),
   website: text("website").default("https://buildcore.io"),
   currency: text("currency").notNull().default("ETB"),
-  currencySymbol: text("currency_symbol").notNull().default("Br "),
+  currencySymbol: text("currency_symbol").notNull().default("ETB "),
   fiscalYearStart: text("fiscal_year_start").notNull().default("January"),
   standardWorkHours: integer("standard_work_hours").notNull().default(8),
   overtimeMultiplier: numeric("overtime_multiplier", {

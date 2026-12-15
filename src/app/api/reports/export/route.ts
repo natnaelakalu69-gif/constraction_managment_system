@@ -14,7 +14,12 @@ import {
   projects,
 } from "@/db/schema";
 import { requirePermission } from "@/lib/auth";
-import { currentYearMonth, formatCurrency, todayIsoDate } from "@/lib/format";
+import {
+  currentYearMonth,
+  formatCurrency,
+  resolveCurrencySymbol,
+  todayIsoDate,
+} from "@/lib/format";
 import { handleApiError } from "@/lib/api-helpers";
 
 export const dynamic = "force-dynamic";
@@ -40,7 +45,7 @@ export async function GET(req: NextRequest) {
 
     const [settings] = await db.select().from(companySettings).limit(1);
     const companyName = settings?.companyName ?? "BuildCore Construction Group";
-    const sym = settings?.currencySymbol ?? "Br ";
+    const sym = resolveCurrencySymbol(settings?.currencySymbol);
 
     let title = "Project Status Report";
     let headers: string[] = [];

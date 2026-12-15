@@ -4,6 +4,10 @@ import { count, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { companySettings, notifications } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import {
+  DEFAULT_CURRENCY,
+  resolveCurrencySymbol,
+} from "@/lib/format";
 import { AppShell } from "@/components/AppShell";
 
 export const dynamic = "force-dynamic";
@@ -41,8 +45,11 @@ export default async function AuthenticatedLayout({
       }}
       settings={{
         companyName: settingsRow?.companyName ?? "BuildCore Construction Group",
-        currency: settingsRow?.currency ?? "ETB",
-        currencySymbol: settingsRow?.currencySymbol ?? "Br ",
+        currency:
+          !settingsRow?.currency || settingsRow.currency === "USD"
+            ? DEFAULT_CURRENCY
+            : settingsRow.currency,
+        currencySymbol: resolveCurrencySymbol(settingsRow?.currencySymbol),
       }}
       initialUnreadCount={unreadRow?.value ?? 0}
     >

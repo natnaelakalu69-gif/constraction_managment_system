@@ -161,7 +161,7 @@ export async function seedDatabase() {
       email: "operations@buildcore.io",
       website: "https://buildcore.io",
       currency: "ETB",
-      currencySymbol: "Br ",
+      currencySymbol: "ETB ",
       fiscalYearStart: "January",
       standardWorkHours: 8,
       overtimeMultiplier: "1.50",
@@ -1692,7 +1692,7 @@ export async function seedDatabase() {
       projectId: projMap.get("PRJ-2026-01") ?? null,
       periodLabel: currentMonth(),
       summary:
-        "Cumulative expenditure is Br 2.57M against a Br 4.85M approved budget (53.0% utilized vs 72% physical completion).",
+        "Cumulative expenditure is ETB 2.57M against an ETB 4.85M approved budget (53.0% utilized vs 72% physical completion).",
       metricsJson: { budget: 4850000, spent: 2570000, progressPct: 72 },
       generatedBy: "Robert Okafor",
     },
@@ -1755,7 +1755,7 @@ export async function seedDatabase() {
       },
       {
         title: "Client Payment Received",
-        message: "Br 980,000 received from Central Texas Transit Authority (PMT-2026-003).",
+        message: "ETB 980,000 received from Central Texas Transit Authority (PMT-2026-003).",
         type: "success",
         module: "finance",
         link: "/finance",

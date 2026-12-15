@@ -5,6 +5,11 @@ import { db } from "@/db";
 import { companySettings } from "@/db/schema";
 import { requirePermission } from "@/lib/auth";
 import { handleApiError } from "@/lib/api-helpers";
+import {
+  DEFAULT_CURRENCY,
+  DEFAULT_CURRENCY_SYMBOL,
+  resolveCurrencySymbol,
+} from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -16,8 +21,12 @@ const settingsSchema = z.object({
   phone: z.string().trim().max(50).optional().default(""),
   email: z.string().trim().email().max(150),
   website: z.string().trim().max(150).optional().default(""),
-  currency: z.string().trim().min(2).max(10).default("ETB"),
-  currencySymbol: z.string().trim().min(1).max(5).default("Br "),
+  currency: z.string().trim().min(2).max(10).default(DEFAULT_CURRENCY),
+  currencySymbol: z
+    .string()
+    .min(1)
+    .max(5)
+    .default(DEFAULT_CURRENCY_SYMBOL),
   fiscalYearStart: z.string().trim().min(2).max(30).default("January"),
   standardWorkHours: z.coerce.number().int().min(4).max(16).default(8),
   overtimeMultiplier: z.coerce.number().min(1).max(4).default(1.5),
@@ -41,7 +50,18 @@ export async function PATCH(req: NextRequest) {
   if (auth.error) return auth.error;
 
   try {
-    const body = await req.json();
+    const rawBody = await req.json();
+    const body =
+      rawBody && typeof rawBody === "object"
+        ? {
+            ...rawBody,
+            currency:
+              !rawBody.currency || rawBody.currency === "USD"
+                ? DEFAULT_CURRENCY
+                : rawBody.currency,
+            currencySymbol: resolveCurrencySymbol(rawBody.currencySymbol),
+          }
+        : rawBody;
     const parsed = settingsSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

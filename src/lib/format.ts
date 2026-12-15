@@ -1,6 +1,18 @@
+export const DEFAULT_CURRENCY = "ETB";
+export const DEFAULT_CURRENCY_SYMBOL = "ETB ";
+
+export function resolveCurrencySymbol(
+  symbol: string | null | undefined
+): string {
+  const trimmed = symbol?.trim();
+  return !trimmed || trimmed === "$" || trimmed === "Br"
+    ? DEFAULT_CURRENCY_SYMBOL
+    : symbol!;
+}
+
 export function formatCurrency(
   value: number | string | null | undefined,
-  symbol = "Br "
+  symbol = DEFAULT_CURRENCY_SYMBOL
 ): string {
   const num = Number(value ?? 0);
   if (!Number.isFinite(num)) return `${symbol}0.00`;
@@ -12,7 +24,7 @@ export function formatCurrency(
 
 export function formatCompactCurrency(
   value: number | string | null | undefined,
-  symbol = "Br "
+  symbol = DEFAULT_CURRENCY_SYMBOL
 ): string {
   const num = Number(value ?? 0);
   if (!Number.isFinite(num)) return `${symbol}0`;

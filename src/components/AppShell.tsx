@@ -29,7 +29,7 @@ import {
   type AppModuleKey,
   type PermissionAction,
 } from "@/lib/rbac";
-import { getInitials } from "@/lib/format";
+import { getInitials, resolveCurrencySymbol } from "@/lib/format";
 
 export interface ShellUser {
   id: number;
@@ -367,7 +367,7 @@ export function AppShell({
       value={{
         user,
         settings,
-        currencySymbol: settings.currencySymbol || "Br ",
+        currencySymbol: resolveCurrencySymbol(settings.currencySymbol),
         can,
       }}
     >
