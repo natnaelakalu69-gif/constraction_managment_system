@@ -229,7 +229,7 @@ export default function SettingsPage() {
                 <option value="GBP">GBP (£)</option>
                 <option value="AED">AED</option>
                 <option value="SAR">SAR</option>
-                <option value="ETB">ETB (Br)</option>
+                <option value="ETB">ETB (Birr)</option>
               </select>
             </div>
             <div>

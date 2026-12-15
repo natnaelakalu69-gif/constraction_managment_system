@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
 
     const [settings] = await db.select().from(companySettings).limit(1);
     const companyName = settings?.companyName ?? "BuildCore Construction Group";
-    const sym = settings?.currencySymbol ?? "$";
+    const sym = settings?.currencySymbol ?? "Br ";
 
     let title = "Project Status Report";
     let headers: string[] = [];

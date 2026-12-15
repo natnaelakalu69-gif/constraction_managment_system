@@ -41,8 +41,8 @@ export default async function AuthenticatedLayout({
       }}
       settings={{
         companyName: settingsRow?.companyName ?? "BuildCore Construction Group",
-        currency: settingsRow?.currency ?? "USD",
-        currencySymbol: settingsRow?.currencySymbol ?? "$",
+        currency: settingsRow?.currency ?? "ETB",
+        currencySymbol: settingsRow?.currencySymbol ?? "Br ",
       }}
       initialUnreadCount={unreadRow?.value ?? 0}
     >
