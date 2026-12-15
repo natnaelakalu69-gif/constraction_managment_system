@@ -44,6 +44,7 @@ import {
   formatDate,
   formatNumber,
 } from "@/lib/format";
+import { projectImageSrc } from "@/lib/images";
 
 interface DashboardPayload {
   kpis: {
@@ -422,7 +423,7 @@ export default function DashboardPage() {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={proj.imageUrl || "/images/project-tower.jpg"}
+                    src={projectImageSrc(proj.imageUrl)}
                     alt={proj.name}
                     className="h-12 w-16 shrink-0 rounded-lg object-cover border border-slate-200"
                   />

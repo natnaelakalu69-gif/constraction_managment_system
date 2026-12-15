@@ -239,7 +239,7 @@ export async function seedDatabase() {
       budget: "4850000.00",
       description:
         "28-story commercial glass-and-steel office tower with 3-level underground parking deck and LEED Gold curtain wall.",
-      imageUrl: "/images/project-tower.jpg",
+      imageUrl: "/images/project-tower.svg",
     },
     {
       code: "PRJ-2026-02",
@@ -255,7 +255,7 @@ export async function seedDatabase() {
       budget: "3600000.00",
       description:
         "Four-lane post-tensioned concrete and steel viaduct bridge spanning 420 meters with pedestrian walkways.",
-      imageUrl: "/images/project-bridge.jpg",
+      imageUrl: "/images/project-bridge.svg",
     },
     {
       code: "PRJ-2026-03",
@@ -271,7 +271,7 @@ export async function seedDatabase() {
       budget: "2150000.00",
       description:
         "180,000 sq ft tilt-wall distribution center featuring 24 loading docks, automated racking slabs, and solar roof prep.",
-      imageUrl: "/images/project-complex.jpg",
+      imageUrl: "/images/project-complex.svg",
     },
     {
       code: "PRJ-2026-04",
@@ -287,7 +287,7 @@ export async function seedDatabase() {
       budget: "5400000.00",
       description:
         "Outpatient surgical and diagnostic center with seismic foundation isolation, precast concrete facade, and cleanroom HVAC.",
-      imageUrl: "/images/project-hospital.jpg",
+      imageUrl: "/images/project-hospital.svg",
     },
     {
       code: "PRJ-2025-08",
@@ -303,7 +303,7 @@ export async function seedDatabase() {
       budget: "1680000.00",
       description:
         "Municipal public plaza, amphitheater, structural canopy, and stormwater retention promenade.",
-      imageUrl: "/images/project-complex.jpg",
+      imageUrl: "/images/project-complex.svg",
     },
     {
       code: "PRJ-2025-11",
@@ -319,7 +319,7 @@ export async function seedDatabase() {
       budget: "1240000.00",
       description:
         "138kV substation concrete pads, control building, and perimeter security fencing awaiting utility switchgear permit.",
-      imageUrl: "/images/project-tower.jpg",
+      imageUrl: "/images/project-tower.svg",
     },
   ];
   for (const p of projectData) {

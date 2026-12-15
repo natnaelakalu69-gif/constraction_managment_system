@@ -37,6 +37,7 @@ import {
   formatDate,
   todayIsoDate,
 } from "@/lib/format";
+import { projectImageSrc } from "@/lib/images";
 
 interface ProjectRow {
   id: number;
@@ -88,10 +89,10 @@ interface EmployeeOpt {
 }
 
 const IMAGE_OPTIONS = [
-  { label: "Commercial Tower", value: "/images/project-tower.jpg" },
-  { label: "Bridge / Infrastructure", value: "/images/project-bridge.jpg" },
-  { label: "Logistics / Complex", value: "/images/project-complex.jpg" },
-  { label: "Medical / Civic Campus", value: "/images/project-hospital.jpg" },
+  { label: "Commercial Tower", value: "/images/project-tower.svg" },
+  { label: "Bridge / Infrastructure", value: "/images/project-bridge.svg" },
+  { label: "Logistics / Complex", value: "/images/project-complex.svg" },
+  { label: "Medical / Civic Campus", value: "/images/project-hospital.svg" },
 ];
 
 export default function ProjectsPage() {
@@ -132,7 +133,7 @@ export default function ProjectsPage() {
     progress: 0,
     budget: "1000000",
     description: "",
-    imageUrl: "/images/project-tower.jpg",
+    imageUrl: "/images/project-tower.svg",
   });
 
   const [taskModal, setTaskModal] = useState(false);
@@ -191,7 +192,7 @@ export default function ProjectsPage() {
       progress: 0,
       budget: "1500000",
       description: "",
-      imageUrl: "/images/project-tower.jpg",
+      imageUrl: "/images/project-tower.svg",
     });
     setProjectModal(true);
   }
@@ -210,7 +211,7 @@ export default function ProjectsPage() {
       progress: p.progress,
       budget: String(p.budgetNum),
       description: p.description || "",
-      imageUrl: p.imageUrl || "/images/project-tower.jpg",
+      imageUrl: projectImageSrc(p.imageUrl),
     });
     setProjectModal(true);
   }
@@ -582,7 +583,7 @@ export default function ProjectsPage() {
               >
                 <div className="relative h-40 overflow-hidden bg-slate-900">
                   <img
-                    src={p.imageUrl || "/images/project-tower.jpg"}
+                    src={projectImageSrc(p.imageUrl)}
                     alt={p.name}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
@@ -1034,7 +1035,7 @@ export default function ProjectsPage() {
         {selectedProject && (
           <div className="space-y-5">
             <img
-              src={selectedProject.imageUrl || "/images/project-tower.jpg"}
+              src={projectImageSrc(selectedProject.imageUrl)}
               alt={selectedProject.name}
               className="h-44 w-full rounded-xl object-cover border border-slate-200"
             />

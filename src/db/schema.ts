@@ -83,7 +83,7 @@ export const projects = pgTable(
       .notNull()
       .default("0"),
     description: text("description").default(""),
-    imageUrl: text("image_url").default("/images/project-tower.jpg"),
+    imageUrl: text("image_url").default("/images/project-tower.svg"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },

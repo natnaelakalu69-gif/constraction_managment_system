@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title">
+  <title id="title">Logistics and construction complex</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#759bb2"/><stop offset="1" stop-color="#e0e0cb"/></linearGradient>
+    <linearGradient id="warehouse" x2="0" y2="1"><stop stop-color="#d9d9c9"/><stop offset="1" stop-color="#999f98"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v700H0z"/>
+  <path fill="#71806c" d="M0 500h1200v200H0z"/>
+  <path fill="url(#warehouse)" d="M115 700V330l425-135 440 135v370z"/>
+  <path fill="#596b70" d="M115 330 540 195l440 135-440 105z"/>
+  <path fill="#819ca0" d="m150 347 390-122 374 122-374 75z"/>
+  <path stroke="#e3e1cf" stroke-width="8" d="M540 420v280M665 396v304M790 372v328"/>
+  <path fill="#384b52" d="M190 493h100v207H190zm150-2h100v209H340zm432-63h80v112h-80z"/>
+  <path fill="#e7a44f" d="M0 622h1200v78H0z"/>
+  <path fill="#43555b" d="M840 559h210v105H840z"/>
+  <path fill="#d9e3df" d="M865 577h96v44h-96z"/>
+  <circle cx="884" cy="671" r="23" fill="#273941"/><circle cx="1007" cy="671" r="23" fill="#273941"/>
+  <path stroke="#dfc978" stroke-width="7" stroke-dasharray="35 30" d="M0 675h800"/>
+</svg>

@@ -95,7 +95,7 @@ export default function LoginPage() {
       {/* Left Showcase Panel */}
       <div className="relative hidden lg:col-span-7 lg:flex lg:flex-col lg:justify-between overflow-hidden bg-slate-950 p-12 text-white">
         <img
-          src="/images/hero-construction.jpg"
+          src="/images/hero-construction.svg"
           alt="Commercial construction site at golden hour"
           className="absolute inset-0 h-full w-full object-cover opacity-55"
         />

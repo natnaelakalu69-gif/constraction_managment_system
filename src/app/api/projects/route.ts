@@ -32,7 +32,7 @@ const projectSchema = z.object({
   progress: z.coerce.number().int().min(0).max(100).default(0),
   budget: z.coerce.number().min(0).default(0),
   description: z.string().trim().max(1000).optional().default(""),
-  imageUrl: z.string().trim().max(255).optional().default("/images/project-tower.jpg"),
+  imageUrl: z.string().trim().max(255).optional().default("/images/project-tower.svg"),
 });
 
 export async function GET() {
@@ -147,14 +147,14 @@ export async function POST(req: NextRequest) {
 
     const code = d.code && d.code.length > 0 ? d.code : generateCode("PRJ");
     const allowedImages = [
-      "/images/project-tower.jpg",
-      "/images/project-bridge.jpg",
-      "/images/project-complex.jpg",
-      "/images/project-hospital.jpg",
+      "/images/project-tower.svg",
+      "/images/project-bridge.svg",
+      "/images/project-complex.svg",
+      "/images/project-hospital.svg",
     ];
     const imageUrl = allowedImages.includes(d.imageUrl)
       ? d.imageUrl
-      : "/images/project-tower.jpg";
+      : "/images/project-tower.svg";
 
     const [created] = await db
       .insert(projects)

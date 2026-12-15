@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title">
+  <title id="title">Bridge infrastructure project</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#739bb8"/><stop offset="1" stop-color="#d7e4dc"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#54889a"/><stop offset="1" stop-color="#244b61"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v430H0z"/>
+  <path fill="url(#water)" d="M0 410h1200v290H0z"/>
+  <path fill="#66796f" d="M0 415 140 315l118 92 160-132 130 127 160-117 132 125 142-88 158 115v55H0z"/>
+  <path fill="#d3d2c5" d="M0 405h1200v44H0z"/>
+  <path fill="#626f70" d="M155 445h50v210h-50zm385 0h52v210h-52zm396 0h52v210h-52z"/>
+  <path stroke="#f4c16d" stroke-width="12" d="M0 405h1200"/>
+  <path stroke="#e8e4d4" stroke-width="6" d="M40 405v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50m120 50v-50"/>
+  <path stroke="#b8d0d0" stroke-width="5" opacity=".65" d="M35 500h145m64 55h170m88-57h150m80 58h190m-790 90h250m210-36h250"/>
+</svg>
