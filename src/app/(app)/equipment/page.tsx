@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -127,7 +128,7 @@ export default function EquipmentPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Equipment Management" />;
@@ -239,8 +240,8 @@ export default function EquipmentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Equipment & Fleet Management"
-        subtitle="Register machinery, allocate assets to construction sites, log usage hours, and track maintenance."
+        title={tr("Equipment & Fleet Management")}
+        subtitle={tr("Register machinery, allocate assets to construction sites, log usage hours, and track maintenance.")}
         actions={
           canWrite ? (
             <>
@@ -261,7 +262,8 @@ export default function EquipmentPage() {
                 className={btnSecondary}
               >
                 <Wrench className="h-4 w-4 text-amber-600" />
-                Log Maintenance
+                
+                {tr("Log Maintenance")}
               </button>
               <button
                 type="button"
@@ -269,7 +271,8 @@ export default function EquipmentPage() {
                 className={btnPrimary}
               >
                 <Plus className="h-4 w-4" />
-                Register Equipment
+                
+                {tr("Register Equipment")}
               </button>
             </>
           ) : undefined
@@ -278,30 +281,30 @@ export default function EquipmentPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Available Assets"
+          title={tr("Available Assets")}
           value={available}
           subtitle={`Out of ${equipment.length} total units`}
           icon={<CheckCircle2 className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Allocated on Site"
+          title={tr("Allocated on Site")}
           value={allocated}
-          subtitle="Active project deployments"
+          subtitle={tr("Active project deployments")}
           icon={<Wrench className="h-5 w-5" />}
           tone="sky"
         />
         <KpiCard
-          title="In Maintenance"
+          title={tr("In Maintenance")}
           value={inMaint}
-          subtitle="Workshop service or repair"
+          subtitle={tr("Workshop service or repair")}
           icon={<AlertTriangle className="h-5 w-5" />}
           tone={inMaint > 0 ? "amber" : "emerald"}
         />
         <KpiCard
-          title="Cumulative Usage"
+          title={tr("Cumulative Usage")}
           value={`${formatNumber(totalHours)} hrs`}
-          subtitle="Fleet meter total"
+          subtitle={tr("Fleet meter total")}
           icon={<Gauge className="h-5 w-5" />}
           tone="slate"
         />
@@ -317,7 +320,8 @@ export default function EquipmentPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Equipment Fleet ({equipment.length})
+          
+          {tr("Equipment Fleet (")}{equipment.length})
         </button>
         <button
           type="button"
@@ -328,7 +332,8 @@ export default function EquipmentPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Maintenance Records ({maintenance.length})
+          
+          {tr("Maintenance Records (")}{maintenance.length})
         </button>
       </div>
 
@@ -337,14 +342,14 @@ export default function EquipmentPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Asset</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Site Allocation</th>
-                <th className="px-4 py-3 text-right">Usage Hours</th>
-                <th className="px-4 py-3 text-right">Daily Rate</th>
-                <th className="px-4 py-3">Next Service</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("Asset")}</th>
+                <th className="px-4 py-3">{tr("Category")}</th>
+                <th className="px-4 py-3">{tr("Site Allocation")}</th>
+                <th className="px-4 py-3 text-right">{tr("Usage Hours")}</th>
+                <th className="px-4 py-3 text-right">{tr("Daily Rate")}</th>
+                <th className="px-4 py-3">{tr("Next Service")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -362,7 +367,8 @@ export default function EquipmentPage() {
                       {eq.projectName || "Central Yard"}
                     </p>
                     <p className="text-xs text-slate-400">
-                      Operator: {eq.operatorName || "Unassigned"}
+                      
+                      {tr("Operator:")} {eq.operatorName || "Unassigned"}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-right font-semibold tabular-nums">
@@ -392,7 +398,8 @@ export default function EquipmentPage() {
                         }}
                         className="mr-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-amber-500 hover:bg-amber-50 cursor-pointer"
                       >
-                        Allocate / Log Hrs
+                        
+                        {tr("Allocate / Log Hrs")}
                       </button>
                       {canDelete && (
                         <button
@@ -415,13 +422,13 @@ export default function EquipmentPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Equipment</th>
-                <th className="px-4 py-3">Service Type</th>
-                <th className="px-4 py-3">Description</th>
-                <th className="px-4 py-3">Performed By</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3 text-right">Cost</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{tr("Equipment")}</th>
+                <th className="px-4 py-3">{tr("Service Type")}</th>
+                <th className="px-4 py-3">{tr("Description")}</th>
+                <th className="px-4 py-3">{tr("Performed By")}</th>
+                <th className="px-4 py-3">{tr("Date")}</th>
+                <th className="px-4 py-3 text-right">{tr("Cost")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -459,12 +466,12 @@ export default function EquipmentPage() {
       {/* Register Equipment Modal */}
       <Modal
         open={eqModal}
-        title="Register Equipment Asset"
+        title={tr("Register Equipment Asset")}
         onClose={() => setEqModal(false)}
       >
         <form onSubmit={saveEquipment} className="space-y-4">
           <div>
-            <label className={labelCls}>Equipment Name *</label>
+            <label className={labelCls}>{tr("Equipment Name *")}</label>
             <input
               required
               className={inputCls}
@@ -475,7 +482,7 @@ export default function EquipmentPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Category</label>
+              <label className={labelCls}>{tr("Category")}</label>
               <select
                 className={inputCls}
                 value={eqForm.category}
@@ -483,15 +490,15 @@ export default function EquipmentPage() {
                   setEqForm({ ...eqForm, category: e.target.value })
                 }
               >
-                <option>Heavy Machinery</option>
-                <option>Cranes</option>
-                <option>Concrete</option>
-                <option>Transport</option>
-                <option>Power Tools</option>
+                <option>{tr("Heavy Machinery")}</option>
+                <option>{tr("Cranes")}</option>
+                <option>{tr("Concrete")}</option>
+                <option>{tr("Transport")}</option>
+                <option>{tr("Power Tools")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Model</label>
+              <label className={labelCls}>{tr("Model")}</label>
               <input
                 className={inputCls}
                 value={eqForm.model}
@@ -499,7 +506,7 @@ export default function EquipmentPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Serial Number</label>
+              <label className={labelCls}>{tr("Serial Number")}</label>
               <input
                 className={inputCls}
                 value={eqForm.serialNumber}
@@ -509,7 +516,7 @@ export default function EquipmentPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Daily Operating Cost ({sym})</label>
+              <label className={labelCls}>{tr("Daily Operating Cost (")}{sym})</label>
               <input
                 type="number"
                 step="0.01"
@@ -522,7 +529,7 @@ export default function EquipmentPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Initial Project Allocation</label>
+              <label className={labelCls}>{tr("Initial Project Allocation")}</label>
               <select
                 className={inputCls}
                 value={eqForm.projectId}
@@ -530,7 +537,7 @@ export default function EquipmentPage() {
                   setEqForm({ ...eqForm, projectId: e.target.value })
                 }
               >
-                <option value="">Available in Central Yard</option>
+                <option value="">{tr("Available in Central Yard")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -539,7 +546,7 @@ export default function EquipmentPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Next Service Date</label>
+              <label className={labelCls}>{tr("Next Service Date")}</label>
               <input
                 type="date"
                 className={inputCls}
@@ -556,10 +563,12 @@ export default function EquipmentPage() {
               onClick={() => setEqModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Register Asset
+              
+              {tr("Register Asset")}
             </button>
           </div>
         </form>
@@ -574,7 +583,7 @@ export default function EquipmentPage() {
         <form onSubmit={saveAllocation} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Availability Status</label>
+              <label className={labelCls}>{tr("Availability Status")}</label>
               <select
                 className={inputCls}
                 value={allocForm.status}
@@ -585,14 +594,14 @@ export default function EquipmentPage() {
                   })
                 }
               >
-                <option value="Available">Available</option>
-                <option value="Allocated">Allocated</option>
-                <option value="Maintenance">Maintenance</option>
-                <option value="Retired">Retired</option>
+                <option value="Available">{tr("Available")}</option>
+                <option value="Allocated">{tr("Allocated")}</option>
+                <option value="Maintenance">{tr("Maintenance")}</option>
+                <option value="Retired">{tr("Retired")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Assigned Project</label>
+              <label className={labelCls}>{tr("Assigned Project")}</label>
               <select
                 className={inputCls}
                 value={allocForm.projectId}
@@ -600,7 +609,7 @@ export default function EquipmentPage() {
                   setAllocForm({ ...allocForm, projectId: e.target.value })
                 }
               >
-                <option value="">Central Yard (Unassigned)</option>
+                <option value="">{tr("Central Yard (Unassigned)")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -609,7 +618,7 @@ export default function EquipmentPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Assigned Operator</label>
+              <label className={labelCls}>{tr("Assigned Operator")}</label>
               <input
                 className={inputCls}
                 value={allocForm.operatorName}
@@ -619,7 +628,7 @@ export default function EquipmentPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Add Usage Hours</label>
+              <label className={labelCls}>{tr("Add Usage Hours")}</label>
               <input
                 type="number"
                 min="0"
@@ -638,10 +647,12 @@ export default function EquipmentPage() {
               onClick={() => setAllocModal(null)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Save Update
+              
+              {tr("Save Update")}
             </button>
           </div>
         </form>
@@ -650,12 +661,12 @@ export default function EquipmentPage() {
       {/* Maintenance Modal */}
       <Modal
         open={maintModal}
-        title="Log Maintenance Record"
+        title={tr("Log Maintenance Record")}
         onClose={() => setMaintModal(false)}
       >
         <form onSubmit={saveMaintenance} className="space-y-4">
           <div>
-            <label className={labelCls}>Equipment *</label>
+            <label className={labelCls}>{tr("Equipment *")}</label>
             <select
               required
               className={inputCls}
@@ -673,7 +684,7 @@ export default function EquipmentPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Service Type</label>
+              <label className={labelCls}>{tr("Service Type")}</label>
               <select
                 className={inputCls}
                 value={maintForm.serviceType}
@@ -681,14 +692,14 @@ export default function EquipmentPage() {
                   setMaintForm({ ...maintForm, serviceType: e.target.value })
                 }
               >
-                <option>Preventive</option>
-                <option>Repair</option>
-                <option>Inspection</option>
-                <option>Overhaul</option>
+                <option>{tr("Preventive")}</option>
+                <option>{tr("Repair")}</option>
+                <option>{tr("Inspection")}</option>
+                <option>{tr("Overhaul")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Status</label>
+              <label className={labelCls}>{tr("Status")}</label>
               <select
                 className={inputCls}
                 value={maintForm.status}
@@ -696,13 +707,13 @@ export default function EquipmentPage() {
                   setMaintForm({ ...maintForm, status: e.target.value })
                 }
               >
-                <option>Completed</option>
-                <option>In Progress</option>
-                <option>Scheduled</option>
+                <option>{tr("Completed")}</option>
+                <option>{tr("In Progress")}</option>
+                <option>{tr("Scheduled")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Service Cost ({sym})</label>
+              <label className={labelCls}>{tr("Service Cost (")}{sym})</label>
               <input
                 type="number"
                 step="0.01"
@@ -715,7 +726,7 @@ export default function EquipmentPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Service Date</label>
+              <label className={labelCls}>{tr("Service Date")}</label>
               <input
                 type="date"
                 required
@@ -728,7 +739,7 @@ export default function EquipmentPage() {
             </div>
           </div>
           <div>
-            <label className={labelCls}>Performed By</label>
+            <label className={labelCls}>{tr("Performed By")}</label>
             <input
               className={inputCls}
               value={maintForm.performedBy}
@@ -738,7 +749,7 @@ export default function EquipmentPage() {
             />
           </div>
           <div>
-            <label className={labelCls}>Work Description *</label>
+            <label className={labelCls}>{tr("Work Description *")}</label>
             <textarea
               rows={2}
               required
@@ -755,10 +766,12 @@ export default function EquipmentPage() {
               onClick={() => setMaintModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Log Record
+              
+              {tr("Log Record")}
             </button>
           </div>
         </form>

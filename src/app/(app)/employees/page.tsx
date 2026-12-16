@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -132,7 +133,7 @@ export default function EmployeesPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Employees & Workers" />;
@@ -292,8 +293,8 @@ export default function EmployeesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Employees & Workers"
-        subtitle="Manage worker IDs, departments, permanent staff, daily labor workers, and salary structures."
+        title={tr("Employees & Workers")}
+        subtitle={tr("Manage worker IDs, departments, permanent staff, daily labor workers, and salary structures.")}
         actions={
           canWrite ? (
             <>
@@ -303,11 +304,13 @@ export default function EmployeesPage() {
                 className={btnSecondary}
               >
                 <Building className="h-4 w-4 text-slate-600" />
-                Add Department
+                
+                {tr("Add Department")}
               </button>
               <button type="button" onClick={openNewEmp} className={btnPrimary}>
                 <Plus className="h-4 w-4" />
-                Register Worker
+                
+                {tr("Register Worker")}
               </button>
             </>
           ) : undefined
@@ -316,30 +319,30 @@ export default function EmployeesPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Total Workforce"
+          title={tr("Total Workforce")}
           value={employees.length}
           subtitle={`${activeCount} currently active`}
           icon={<Users className="h-5 w-5" />}
           tone="slate"
         />
         <KpiCard
-          title="Day Labor Workers"
+          title={tr("Day Labor Workers")}
           value={dayLaborCount}
-          subtitle="Paid on daily site rate"
+          subtitle={tr("Paid on daily site rate")}
           icon={<HardHat className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Departments"
+          title={tr("Departments")}
           value={departments.length}
-          subtitle="Production & trade lines"
+          subtitle={tr("Production & trade lines")}
           icon={<Briefcase className="h-5 w-5" />}
           tone="sky"
         />
         <KpiCard
-          title="Base Salary Pool"
+          title={tr("Base Salary Pool")}
           value={formatCompactCurrency(monthlySalaryPool, sym)}
-          subtitle="Monthly salaried staff"
+          subtitle={tr("Monthly salaried staff")}
           icon={<Users className="h-5 w-5" />}
           tone="emerald"
         />
@@ -358,7 +361,8 @@ export default function EmployeesPage() {
                   : "text-slate-600"
               }`}
             >
-              Workforce ({employees.length})
+              
+              {tr("Workforce (")}{employees.length})
             </button>
             <button
               type="button"
@@ -369,7 +373,8 @@ export default function EmployeesPage() {
                   : "text-slate-600"
               }`}
             >
-              Departments ({departments.length})
+              
+              {tr("Departments (")}{departments.length})
             </button>
           </div>
           {tab === "employees" && (
@@ -398,7 +403,7 @@ export default function EmployeesPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, ID, role..."
+              placeholder={tr("Search name, ID, role...")}
               className={`${inputCls} pl-9 py-1.5`}
             />
           </div>
@@ -410,14 +415,14 @@ export default function EmployeesPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker</th>
-                <th className="px-4 py-3">Department &amp; Position</th>
-                <th className="px-4 py-3">Assigned Project</th>
-                <th className="px-4 py-3">Contact</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3 text-right">Salary / Rate</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("Worker")}</th>
+                <th className="px-4 py-3">{tr("Department & Position")}</th>
+                <th className="px-4 py-3">{tr("Assigned Project")}</th>
+                <th className="px-4 py-3">{tr("Contact")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3 text-right">{tr("Salary / Rate")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -433,7 +438,7 @@ export default function EmployeesPage() {
                           {emp.fullName}
                         </p>
                         <p className="text-xs text-slate-500 tabular-nums">
-                          {emp.workerId} · Hired {formatDate(emp.hireDate)}
+                          {emp.workerId}  {tr("· Hired")} {formatDate(emp.hireDate)}
                         </p>
                       </div>
                     </div>
@@ -463,7 +468,7 @@ export default function EmployeesPage() {
                   <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
                     {emp.employmentType === "Day Labor" ? (
                       <span className="font-semibold text-slate-900">
-                        {formatCurrency(emp.dailyRate, sym)}/day
+                        {formatCurrency(emp.dailyRate, sym)}{tr("/day")}
                       </span>
                     ) : (
                       <div>
@@ -471,7 +476,7 @@ export default function EmployeesPage() {
                           {formatCurrency(emp.monthlySalary, sym)}/mo
                         </p>
                         <p className="text-[11px] text-slate-400">
-                          {formatCurrency(emp.dailyRate, sym)}/day
+                          {formatCurrency(emp.dailyRate, sym)}{tr("/day")}
                         </p>
                       </div>
                     )}
@@ -485,7 +490,7 @@ export default function EmployeesPage() {
                         type="button"
                         onClick={() => openEditEmp(emp)}
                         className="mr-1 rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-amber-700 cursor-pointer"
-                        title="Edit"
+                        title={tr("Edit")}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -494,7 +499,7 @@ export default function EmployeesPage() {
                           type="button"
                           onClick={() => deleteEmployee(emp.id, emp.fullName)}
                           className="rounded-md p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                          title="Delete"
+                          title={tr("Delete")}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -524,7 +529,7 @@ export default function EmployeesPage() {
                     </h3>
                   </div>
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700 tabular-nums">
-                    {d.workerCount} workers
+                    {d.workerCount}  {tr("workers")}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
@@ -533,7 +538,8 @@ export default function EmployeesPage() {
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
                 <span>
-                  Lead: <strong className="text-slate-800">{d.headName || "—"}</strong>
+                  
+                  {tr("Lead:")} <strong className="text-slate-800">{d.headName || "—"}</strong>
                 </span>
                 {canDelete && (
                   <button
@@ -541,7 +547,8 @@ export default function EmployeesPage() {
                     onClick={() => deleteDept(d.id, d.name)}
                     className="text-rose-600 hover:underline cursor-pointer"
                   >
-                    Delete
+                    
+                    {tr("Delete")}
                   </button>
                 )}
               </div>
@@ -560,7 +567,7 @@ export default function EmployeesPage() {
         <form onSubmit={saveEmployee} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Full Name *</label>
+              <label className={labelCls}>{tr("Full Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -571,7 +578,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Worker ID (Auto if blank)</label>
+              <label className={labelCls}>{tr("Worker ID (Auto if blank)")}</label>
               <input
                 className={inputCls}
                 disabled={Boolean(editingEmp)}
@@ -583,7 +590,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Job Position *</label>
+              <label className={labelCls}>{tr("Job Position *")}</label>
               <input
                 required
                 className={inputCls}
@@ -595,7 +602,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Department</label>
+              <label className={labelCls}>{tr("Department")}</label>
               <select
                 className={inputCls}
                 value={empForm.departmentId}
@@ -603,7 +610,7 @@ export default function EmployeesPage() {
                   setEmpForm({ ...empForm, departmentId: e.target.value })
                 }
               >
-                <option value="">General</option>
+                <option value="">{tr("General")}</option>
                 {departments.map((d) => (
                   <option key={d.id} value={String(d.id)}>
                     {d.name}
@@ -612,7 +619,7 @@ export default function EmployeesPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Assigned Project</label>
+              <label className={labelCls}>{tr("Assigned Project")}</label>
               <select
                 className={inputCls}
                 value={empForm.projectId}
@@ -620,7 +627,7 @@ export default function EmployeesPage() {
                   setEmpForm({ ...empForm, projectId: e.target.value })
                 }
               >
-                <option value="">Unassigned</option>
+                <option value="">{tr("Unassigned")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -629,7 +636,7 @@ export default function EmployeesPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Employment Type</label>
+              <label className={labelCls}>{tr("Employment Type")}</label>
               <select
                 className={inputCls}
                 value={empForm.employmentType}
@@ -640,13 +647,13 @@ export default function EmployeesPage() {
                   })
                 }
               >
-                <option value="Permanent">Permanent</option>
-                <option value="Contract">Contract</option>
-                <option value="Day Labor">Day Labor</option>
+                <option value="Permanent">{tr("Permanent")}</option>
+                <option value="Contract">{tr("Contract")}</option>
+                <option value="Day Labor">{tr("Day Labor")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Monthly Salary ({sym})</label>
+              <label className={labelCls}>{tr("Monthly Salary (")}{sym})</label>
               <input
                 type="number"
                 min="0"
@@ -664,7 +671,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Daily Rate ({sym}) *</label>
+              <label className={labelCls}>{tr("Daily Rate (")}{sym}) *</label>
               <input
                 type="number"
                 min="0"
@@ -678,7 +685,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Phone</label>
+              <label className={labelCls}>{tr("Phone")}</label>
               <input
                 className={inputCls}
                 value={empForm.phone}
@@ -686,7 +693,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Email</label>
+              <label className={labelCls}>{tr("Email")}</label>
               <input
                 type="email"
                 className={inputCls}
@@ -695,7 +702,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Employment Status</label>
+              <label className={labelCls}>{tr("Employment Status")}</label>
               <select
                 className={inputCls}
                 value={empForm.status}
@@ -706,13 +713,13 @@ export default function EmployeesPage() {
                   })
                 }
               >
-                <option value="Active">Active</option>
-                <option value="On Leave">On Leave</option>
-                <option value="Terminated">Terminated</option>
+                <option value="Active">{tr("Active")}</option>
+                <option value="On Leave">{tr("On Leave")}</option>
+                <option value="Terminated">{tr("Terminated")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Hire Date</label>
+              <label className={labelCls}>{tr("Hire Date")}</label>
               <input
                 type="date"
                 className={inputCls}
@@ -729,7 +736,8 @@ export default function EmployeesPage() {
               onClick={() => setEmpModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
               {saving ? "Saving..." : "Save Worker"}
@@ -741,13 +749,13 @@ export default function EmployeesPage() {
       {/* Department Modal */}
       <Modal
         open={deptModal}
-        title="Add Department / Production Line"
+        title={tr("Add Department / Production Line")}
         onClose={() => setDeptModal(false)}
       >
         <form onSubmit={saveDept} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Department Name *</label>
+              <label className={labelCls}>{tr("Department Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -757,7 +765,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Code (Auto if blank)</label>
+              <label className={labelCls}>{tr("Code (Auto if blank)")}</label>
               <input
                 className={inputCls}
                 value={deptForm.code}
@@ -766,7 +774,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Department Head</label>
+              <label className={labelCls}>{tr("Department Head")}</label>
               <input
                 className={inputCls}
                 value={deptForm.headName}
@@ -776,7 +784,7 @@ export default function EmployeesPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Base Location</label>
+              <label className={labelCls}>{tr("Base Location")}</label>
               <input
                 className={inputCls}
                 value={deptForm.location}
@@ -787,7 +795,7 @@ export default function EmployeesPage() {
             </div>
           </div>
           <div>
-            <label className={labelCls}>Description</label>
+            <label className={labelCls}>{tr("Description")}</label>
             <textarea
               rows={2}
               className={inputCls}
@@ -803,10 +811,12 @@ export default function EmployeesPage() {
               onClick={() => setDeptModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Create Department
+              
+              {tr("Create Department")}
             </button>
           </div>
         </form>

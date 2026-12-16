@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -158,7 +159,7 @@ export default function ReportsPage() {
   }, [canRead, month]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Reports & Analytics" />;
@@ -211,17 +212,19 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports & Analytics"
-        subtitle="Generate audit-ready Project, Inventory, Attendance, Financial, and Worker reports in PDF, Excel (.xlsx), or CSV."
+        title={tr("Reports & Analytics")}
+        subtitle={tr("Generate audit-ready Project, Inventory, Attendance, Financial, and Worker reports in PDF, Excel (.xlsx), or CSV.")}
         actions={
           <>
             <a href={exportUrl("pdf")} className={btnDark}>
               <FileText className="h-4 w-4 text-amber-400" />
-              Export PDF
+              
+              {tr("Export PDF")}
             </a>
             <a href={exportUrl("xlsx")} className={btnPrimary}>
               <FileSpreadsheet className="h-4 w-4" />
-              Export Excel
+              
+              {tr("Export Excel")}
             </a>
             <a href={exportUrl("csv")} className={btnSecondary}>
               <Download className="h-4 w-4" />
@@ -245,7 +248,7 @@ export default function ReportsPage() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              {r.label}
+              {tr(r.label)}
             </button>
           ))}
         </div>
@@ -271,7 +274,8 @@ export default function ReportsPage() {
               className={btnSecondary}
             >
               <BookmarkPlus className="h-4 w-4 text-amber-600" />
-              Save Snapshot
+              
+              {tr("Save Snapshot")}
             </button>
           )}
         </div>
@@ -283,14 +287,14 @@ export default function ReportsPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Code</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Manager</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Progress</th>
-                <th className="px-4 py-3 text-right">Budget</th>
-                <th className="px-4 py-3 text-right">Spent</th>
-                <th className="px-4 py-3 text-right">Balance</th>
+                <th className="px-4 py-3">{tr("Code")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Manager")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                <th className="px-4 py-3 text-right">{tr("Progress")}</th>
+                <th className="px-4 py-3 text-right">{tr("Budget")}</th>
+                <th className="px-4 py-3 text-right">{tr("Spent")}</th>
+                <th className="px-4 py-3 text-right">{tr("Balance")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -330,13 +334,13 @@ export default function ReportsPage() {
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-3">SKU</th>
-                <th className="px-4 py-3">Material</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3 text-right">Stock</th>
-                <th className="px-4 py-3 text-right">Min Level</th>
-                <th className="px-4 py-3 text-right">Unit Cost</th>
-                <th className="px-4 py-3 text-right">Value</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{tr("Material")}</th>
+                <th className="px-4 py-3">{tr("Category")}</th>
+                <th className="px-4 py-3 text-right">{tr("Stock")}</th>
+                <th className="px-4 py-3 text-right">{tr("Min Level")}</th>
+                <th className="px-4 py-3 text-right">{tr("Unit Cost")}</th>
+                <th className="px-4 py-3 text-right">{tr("Value")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -372,14 +376,14 @@ export default function ReportsPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker ID</th>
-                <th className="px-4 py-3">Name</th>
-                <th className="px-4 py-3">Department</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3 text-right">Present</th>
-                <th className="px-4 py-3 text-right">Late</th>
-                <th className="px-4 py-3 text-right">Absent</th>
-                <th className="px-4 py-3 text-right">Overtime</th>
+                <th className="px-4 py-3">{tr("Worker ID")}</th>
+                <th className="px-4 py-3">{tr("Name")}</th>
+                <th className="px-4 py-3">{tr("Department")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3 text-right">{tr("Present")}</th>
+                <th className="px-4 py-3 text-right">{tr("Late")}</th>
+                <th className="px-4 py-3 text-right">{tr("Absent")}</th>
+                <th className="px-4 py-3 text-right">{tr("Overtime")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -417,14 +421,14 @@ export default function ReportsPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Expense #</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Vendor</th>
-                <th className="px-4 py-3 text-right">Amount</th>
-                <th className="px-4 py-3 text-right">Paid</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{tr("Expense #")}</th>
+                <th className="px-4 py-3">{tr("Date")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Category")}</th>
+                <th className="px-4 py-3">{tr("Vendor")}</th>
+                <th className="px-4 py-3 text-right">{tr("Amount")}</th>
+                <th className="px-4 py-3 text-right">{tr("Paid")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -464,14 +468,14 @@ export default function ReportsPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker ID</th>
-                <th className="px-4 py-3">Full Name</th>
-                <th className="px-4 py-3">Department</th>
-                <th className="px-4 py-3">Position</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3 text-right">Daily Rate</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{tr("Worker ID")}</th>
+                <th className="px-4 py-3">{tr("Full Name")}</th>
+                <th className="px-4 py-3">{tr("Department")}</th>
+                <th className="px-4 py-3">{tr("Position")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3 text-right">{tr("Daily Rate")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -510,7 +514,8 @@ export default function ReportsPage() {
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
         <div className="border-b border-slate-200 px-5 py-3.5">
           <h2 className="text-sm font-bold text-slate-900">
-            Saved Report Snapshots ({data.savedReports.length})
+            
+            {tr("Saved Report Snapshots (")}{data.savedReports.length})
           </h2>
         </div>
         <div className="divide-y divide-slate-100">
@@ -530,7 +535,7 @@ export default function ReportsPage() {
                   <StatusBadge status="info" label={rep.reportType} />
                 </div>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  {rep.summary} · Period: {rep.periodLabel} · By {rep.generatedBy}
+                  {rep.summary}  {tr("· Period:")} {rep.periodLabel}  {tr("· By")} {rep.generatedBy}
                 </p>
               </div>
               {canDelete && (
@@ -538,7 +543,7 @@ export default function ReportsPage() {
                   type="button"
                   onClick={() => deleteReport(rep.id)}
                   className="self-start sm:self-center rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                  title="Delete snapshot"
+                  title={tr("Delete snapshot")}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -551,12 +556,12 @@ export default function ReportsPage() {
       {/* Save Snapshot Modal */}
       <Modal
         open={saveModal}
-        title="Save Report Snapshot"
+        title={tr("Save Report Snapshot")}
         onClose={() => setSaveModal(false)}
       >
         <form onSubmit={saveSnapshot} className="space-y-4">
           <div>
-            <label className={labelCls}>Report Title *</label>
+            <label className={labelCls}>{tr("Report Title *")}</label>
             <input
               required
               className={inputCls}
@@ -565,13 +570,13 @@ export default function ReportsPage() {
             />
           </div>
           <div>
-            <label className={labelCls}>Scope Project (Optional)</label>
+            <label className={labelCls}>{tr("Scope Project (Optional)")}</label>
             <select
               className={inputCls}
               value={form.projectId}
               onChange={(e) => setForm({ ...form, projectId: e.target.value })}
             >
-              <option value="">All Projects (Company-wide)</option>
+              <option value="">{tr("All Projects (Company-wide)")}</option>
               {data.projects.map((p) => (
                 <option key={p.id} value={String(p.id)}>
                   {p.name}
@@ -580,13 +585,13 @@ export default function ReportsPage() {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Executive Summary Notes</label>
+            <label className={labelCls}>{tr("Executive Summary Notes")}</label>
             <textarea
               rows={3}
               className={inputCls}
               value={form.summary}
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
-              placeholder="Key findings, milestones, or audit comments..."
+              placeholder={tr("Key findings, milestones, or audit comments...")}
             />
           </div>
           <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
@@ -595,10 +600,12 @@ export default function ReportsPage() {
               onClick={() => setSaveModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Save Report
+              
+              {tr("Save Report")}
             </button>
           </div>
         </form>

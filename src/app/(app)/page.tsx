@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -181,20 +182,22 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Executive Dashboard"
+        title={tr("Executive Dashboard")}
         subtitle={`Welcome back, ${user.name}. Live operational overview across all active construction sites.`}
         actions={
           <>
             {can("attendance", "write") && (
               <Link href="/attendance" className={btnSecondary}>
                 <CalendarCheck2 className="h-4 w-4 text-slate-600" />
-                Mark Attendance
+                
+                {tr("Mark Attendance")}
               </Link>
             )}
             {can("projects", "write") && (
               <Link href="/projects" className={btnPrimary}>
                 <Plus className="h-4 w-4" />
-                Manage Projects
+                
+                {tr("Manage Projects")}
               </Link>
             )}
           </>
@@ -207,15 +210,15 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2.5 text-sm text-amber-900">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
             <span>
-              <strong className="font-semibold">{k.lowStockCount} materials</strong> are
-              at or below minimum stock thresholds and need replenishment.
+              <strong className="font-semibold">{k.lowStockCount}  {tr("materials")}</strong>  {tr("are at or below minimum stock thresholds and need replenishment.")}
             </span>
           </div>
           <Link
             href="/inventory"
             className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 hover:text-amber-950 whitespace-nowrap"
           >
-            Review Inventory <ArrowUpRight className="h-3.5 w-3.5" />
+            
+            {tr("Review Inventory")} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       )}
@@ -223,28 +226,28 @@ export default function DashboardPage() {
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Total Projects"
+          title={tr("Total Projects")}
           value={k.totalProjects}
           subtitle={`${k.activeProjects} active · ${k.completedProjects} completed · ${k.planningProjects} planning`}
           icon={<Building2 className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Total Workers"
+          title={tr("Total Workers")}
           value={k.totalWorkers}
           subtitle={`${k.activeWorkers} active staff · ${k.dayLaborWorkers} day labor`}
           icon={<Users className="h-5 w-5" />}
           tone="sky"
         />
         <KpiCard
-          title="Today's Attendance"
+          title={tr("Today's Attendance")}
           value={`${k.attendanceRate}%`}
           subtitle={`${k.presentToday} present · ${k.lateToday} late · ${k.absentToday} absent · ${k.overtimeToday}h OT`}
           icon={<CalendarCheck2 className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Total Expenses"
+          title={tr("Total Expenses")}
           value={formatCompactCurrency(k.totalExpenses, sym)}
           subtitle={`${budgetUtilPct}% of ${formatCompactCurrency(k.totalBudget, sym)} budget · ${formatCompactCurrency(k.outstandingBalance, sym)} due`}
           icon={<Wallet className="h-5 w-5" />}
@@ -255,21 +258,21 @@ export default function DashboardPage() {
       {/* Secondary Operational KPI Row */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <KpiCard
-          title="Available Materials"
+          title={tr("Available Materials")}
           value={`${k.availableMaterialsCount} / ${k.totalMaterials} SKUs`}
           subtitle={`Stock value ${formatCompactCurrency(k.totalStockValue, sym)} · ${k.lowStockCount} low-stock alerts`}
           icon={<Package className="h-5 w-5" />}
           tone={k.lowStockCount > 0 ? "rose" : "emerald"}
         />
         <KpiCard
-          title="Avg. Project Progress"
+          title={tr("Avg. Project Progress")}
           value={`${k.avgProgress}%`}
           subtitle={`${k.openPOs} open purchase orders · ${k.totalSuppliers} suppliers`}
           icon={<TrendingUp className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Equipment Fleet"
+          title={tr("Equipment Fleet")}
           value={`${k.availableEquipment} Available`}
           subtitle={`${k.allocatedEquipment} on site · ${k.maintenanceEquipment} in maintenance (${k.totalEquipment} total)`}
           icon={<Wrench className="h-5 w-5" />}
@@ -283,10 +286,12 @@ export default function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                Project Budget vs. Actual Expenses
+                
+                {tr("Project Budget vs. Actual Expenses")}
               </h2>
               <p className="text-xs text-slate-500">
-                Approved contract budget compared to recorded cumulative costs
+                
+                {tr("Approved contract budget compared to recorded cumulative costs")}
               </p>
             </div>
             {can("finance", "read") && (
@@ -294,7 +299,8 @@ export default function DashboardPage() {
                 href="/finance"
                 className="text-xs font-semibold text-amber-700 hover:underline"
               >
-                View Finance
+                
+                {tr("View Finance")}
               </Link>
             )}
           </div>
@@ -337,10 +343,12 @@ export default function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                7-Day Attendance Overview
+                
+                {tr("7-Day Attendance Overview")}
               </h2>
               <p className="text-xs text-slate-500">
-                Daily workforce status across permanent &amp; day labor
+                
+                {tr("Daily workforce status across permanent & day labor")}
               </p>
             </div>
             {can("attendance", "read") && (
@@ -348,7 +356,8 @@ export default function DashboardPage() {
                 href="/attendance"
                 className="text-xs font-semibold text-amber-700 hover:underline"
               >
-                Full Sheet
+                
+                {tr("Full Sheet")}
               </Link>
             )}
           </div>
@@ -400,10 +409,12 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                Project Progress Tracker
+                
+                {tr("Project Progress Tracker")}
               </h2>
               <p className="text-xs text-slate-500">
-                Completion percentage, target deadlines, and budget spend
+                
+                {tr("Completion percentage, target deadlines, and budget spend")}
               </p>
             </div>
             {can("projects", "read") && (
@@ -472,10 +483,12 @@ export default function DashboardPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-4">
           <h2 className="text-sm font-bold text-slate-900">
-            Expenses by Cost Category
+            
+            {tr("Expenses by Cost Category")}
           </h2>
           <p className="text-xs text-slate-500">
-            Distribution of recorded construction costs
+            
+            {tr("Distribution of recorded construction costs")}
           </p>
           <div className="mt-2 h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -537,16 +550,18 @@ export default function DashboardPage() {
         <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
             <h2 className="text-sm font-bold text-slate-900">
-              Low-Stock Material Alerts
+              
+              {tr("Low-Stock Material Alerts")}
             </h2>
             <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200 tabular-nums">
-              {data.lowStockMaterials.length} items
+              {data.lowStockMaterials.length}  {tr("items")}
             </span>
           </div>
           <div className="divide-y divide-slate-100">
             {data.lowStockMaterials.length === 0 ? (
               <p className="px-5 py-8 text-center text-xs text-slate-500">
-                All registered materials are above minimum stock levels.
+                
+                {tr("All registered materials are above minimum stock levels.")}
               </p>
             ) : (
               data.lowStockMaterials.map((m) => (
@@ -567,7 +582,8 @@ export default function DashboardPage() {
                       {formatNumber(m.currentStock)} {m.unit}
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums">
-                      Min: {formatNumber(m.minStockLevel)} {m.unit}
+                      
+                      {tr("Min:")} {formatNumber(m.minStockLevel)} {m.unit}
                     </p>
                   </div>
                 </div>
@@ -579,7 +595,8 @@ export default function DashboardPage() {
         <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
             <h2 className="text-sm font-bold text-slate-900">
-              Priority Project Tasks
+              
+              {tr("Priority Project Tasks")}
             </h2>
             {can("projects", "read") && (
               <Link

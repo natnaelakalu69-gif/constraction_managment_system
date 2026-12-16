@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { X, ShieldAlert, CheckCircle2, AlertCircle, Inbox } from "lucide-react";
 import { getStatusBadgeClass } from "@/lib/format";
+import { tr } from "@/lib/i18n";
 
 export const inputCls =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition";
@@ -35,7 +36,7 @@ export function StatusBadge({
         status
       )}`}
     >
-      {label ?? status.replace(/_/g, " ")}
+      {label ?? tr(status.replace(/_/g, " "))}
     </span>
   );
 }
@@ -155,7 +156,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
-            aria-label="Close modal"
+            aria-label={tr("Close modal")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -235,11 +236,11 @@ export function AccessDenied({ moduleName }: { moduleName: string }) {
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
         <ShieldAlert className="h-6 w-6" />
       </div>
-      <h2 className="mt-4 text-lg font-bold text-slate-900">Access Restricted</h2>
+      <h2 className="mt-4 text-lg font-bold text-slate-900">{tr("Access Restricted")}</h2>
       <p className="mt-1.5 text-sm text-slate-500">
-        Your current role does not have permission to view{" "}
-        <span className="font-semibold text-slate-800">{moduleName}</span>. Contact
-        your Super Admin to update role permissions.
+        
+        {tr("Your current role does not have permission to view")}{" "}
+        <span className="font-semibold text-slate-800">{moduleName}</span>{tr(". Contact your Super Admin to update role permissions.")}
       </p>
     </div>
   );

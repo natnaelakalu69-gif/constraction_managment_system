@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -132,7 +133,7 @@ export default function ProcurementPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Procurement & Suppliers" />;
@@ -244,8 +245,8 @@ export default function ProcurementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Procurement & Suppliers"
-        subtitle="Manage approved vendors, purchase orders, and automated warehouse stock receiving."
+        title={tr("Procurement & Suppliers")}
+        subtitle={tr("Manage approved vendors, purchase orders, and automated warehouse stock receiving.")}
         actions={
           canWrite ? (
             <>
@@ -255,7 +256,8 @@ export default function ProcurementPage() {
                 className={btnSecondary}
               >
                 <Truck className="h-4 w-4 text-slate-600" />
-                Add Supplier
+                
+                {tr("Add Supplier")}
               </button>
               <button
                 type="button"
@@ -275,7 +277,8 @@ export default function ProcurementPage() {
                 className={btnPrimary}
               >
                 <Plus className="h-4 w-4" />
-                New Purchase Order
+                
+                {tr("New Purchase Order")}
               </button>
             </>
           ) : undefined
@@ -284,30 +287,30 @@ export default function ProcurementPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Approved Suppliers"
+          title={tr("Approved Suppliers")}
           value={suppliers.length}
-          subtitle="Active material vendors"
+          subtitle={tr("Active material vendors")}
           icon={<Truck className="h-5 w-5" />}
           tone="slate"
         />
         <KpiCard
-          title="Open Purchase Orders"
+          title={tr("Open Purchase Orders")}
           value={openPOs}
-          subtitle="Awaiting approval or delivery"
+          subtitle={tr("Awaiting approval or delivery")}
           icon={<FileText className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Received Orders"
+          title={tr("Received Orders")}
           value={receivedPOs}
-          subtitle="Stocked into warehouse"
+          subtitle={tr("Stocked into warehouse")}
           icon={<CheckCircle2 className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Total PO Value"
+          title={tr("Total PO Value")}
           value={formatCompactCurrency(totalPOValue, sym)}
-          subtitle="Cumulative procurement"
+          subtitle={tr("Cumulative procurement")}
           icon={<DollarSign className="h-5 w-5" />}
           tone="sky"
         />
@@ -323,7 +326,8 @@ export default function ProcurementPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Purchase Orders ({orders.length})
+          
+          {tr("Purchase Orders (")}{orders.length})
         </button>
         <button
           type="button"
@@ -334,7 +338,8 @@ export default function ProcurementPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Suppliers Directory ({suppliers.length})
+          
+          {tr("Suppliers Directory (")}{suppliers.length})
         </button>
       </div>
 
@@ -343,14 +348,14 @@ export default function ProcurementPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">PO Number</th>
-                <th className="px-4 py-3">Supplier</th>
-                <th className="px-4 py-3">Item / Project</th>
-                <th className="px-4 py-3 text-right">Qty × Price</th>
-                <th className="px-4 py-3 text-right">Total</th>
-                <th className="px-4 py-3">Expected</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Workflow</th>}
+                <th className="px-4 py-3">{tr("PO Number")}</th>
+                <th className="px-4 py-3">{tr("Supplier")}</th>
+                <th className="px-4 py-3">{tr("Item / Project")}</th>
+                <th className="px-4 py-3 text-right">{tr("Qty × Price")}</th>
+                <th className="px-4 py-3 text-right">{tr("Total")}</th>
+                <th className="px-4 py-3">{tr("Expected")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Workflow")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -391,7 +396,8 @@ export default function ProcurementPage() {
                           onClick={() => updatePoStatus(po.id, "Approved")}
                           className="rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100 cursor-pointer"
                         >
-                          Approve
+                          
+                          {tr("Approve")}
                         </button>
                       )}
                       {po.status === "Approved" && (
@@ -400,7 +406,8 @@ export default function ProcurementPage() {
                           onClick={() => updatePoStatus(po.id, "Received")}
                           className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                         >
-                          Mark Received
+                          
+                          {tr("Mark Received")}
                         </button>
                       )}
                     </td>
@@ -430,7 +437,8 @@ export default function ProcurementPage() {
                   <StatusBadge status={s.status} />
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
-                  Contact: <strong>{s.contactPerson || "—"}</strong>
+                  
+                  {tr("Contact:")} <strong>{s.contactPerson || "—"}</strong>
                 </p>
                 <div className="mt-3 space-y-1 text-xs text-slate-500">
                   <p className="flex items-center gap-1.5">
@@ -473,13 +481,13 @@ export default function ProcurementPage() {
       {/* Supplier Modal */}
       <Modal
         open={supModal}
-        title="Register New Supplier"
+        title={tr("Register New Supplier")}
         onClose={() => setSupModal(false)}
       >
         <form onSubmit={saveSupplier} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className={labelCls}>Company Name *</label>
+              <label className={labelCls}>{tr("Company Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -488,7 +496,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Contact Person</label>
+              <label className={labelCls}>{tr("Contact Person")}</label>
               <input
                 className={inputCls}
                 value={supForm.contactPerson}
@@ -498,7 +506,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Category</label>
+              <label className={labelCls}>{tr("Category")}</label>
               <input
                 required
                 className={inputCls}
@@ -509,7 +517,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Phone</label>
+              <label className={labelCls}>{tr("Phone")}</label>
               <input
                 className={inputCls}
                 value={supForm.phone}
@@ -517,7 +525,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Email</label>
+              <label className={labelCls}>{tr("Email")}</label>
               <input
                 type="email"
                 className={inputCls}
@@ -526,7 +534,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Tax / Registration ID</label>
+              <label className={labelCls}>{tr("Tax / Registration ID")}</label>
               <input
                 className={inputCls}
                 value={supForm.taxId}
@@ -534,7 +542,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Rating (1-5)</label>
+              <label className={labelCls}>{tr("Rating (1-5)")}</label>
               <select
                 className={inputCls}
                 value={supForm.rating}
@@ -544,13 +552,13 @@ export default function ProcurementPage() {
               >
                 {[5, 4, 3, 2, 1].map((r) => (
                   <option key={r} value={String(r)}>
-                    {r} Stars
+                    {r}  {tr("Stars")}
                   </option>
                 ))}
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className={labelCls}>Address</label>
+              <label className={labelCls}>{tr("Address")}</label>
               <input
                 className={inputCls}
                 value={supForm.address}
@@ -566,10 +574,12 @@ export default function ProcurementPage() {
               onClick={() => setSupModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Register Supplier
+              
+              {tr("Register Supplier")}
             </button>
           </div>
         </form>
@@ -578,14 +588,14 @@ export default function ProcurementPage() {
       {/* Create PO Modal */}
       <Modal
         open={poModal}
-        title="Create Purchase Order"
-        subtitle="Linking an inventory material automatically increases stock when marked Received."
+        title={tr("Create Purchase Order")}
+        subtitle={tr("Linking an inventory material automatically increases stock when marked Received.")}
         onClose={() => setPoModal(false)}
       >
         <form onSubmit={savePO} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Supplier *</label>
+              <label className={labelCls}>{tr("Supplier *")}</label>
               <select
                 required
                 className={inputCls}
@@ -602,7 +612,7 @@ export default function ProcurementPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Project</label>
+              <label className={labelCls}>{tr("Project")}</label>
               <select
                 className={inputCls}
                 value={poForm.projectId}
@@ -610,7 +620,7 @@ export default function ProcurementPage() {
                   setPoForm({ ...poForm, projectId: e.target.value })
                 }
               >
-                <option value="">Central Warehouse Stock</option>
+                <option value="">{tr("Central Warehouse Stock")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -620,7 +630,7 @@ export default function ProcurementPage() {
             </div>
           </div>
           <div>
-            <label className={labelCls}>Link Inventory Material (Optional)</label>
+            <label className={labelCls}>{tr("Link Inventory Material (Optional)")}</label>
             <select
               className={inputCls}
               value={poForm.materialId}
@@ -634,7 +644,7 @@ export default function ProcurementPage() {
                 });
               }}
             >
-              <option value="">Custom non-stock item</option>
+              <option value="">{tr("Custom non-stock item")}</option>
               {materials.map((m) => (
                 <option key={m.id} value={String(m.id)}>
                   {m.name} ({m.unit})
@@ -643,7 +653,7 @@ export default function ProcurementPage() {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Item Description *</label>
+            <label className={labelCls}>{tr("Item Description *")}</label>
             <input
               required
               className={inputCls}
@@ -655,7 +665,7 @@ export default function ProcurementPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelCls}>Quantity *</label>
+              <label className={labelCls}>{tr("Quantity *")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -669,7 +679,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Unit Price ({sym}) *</label>
+              <label className={labelCls}>{tr("Unit Price (")}{sym}) *</label>
               <input
                 type="number"
                 step="0.01"
@@ -683,7 +693,7 @@ export default function ProcurementPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Expected Delivery *</label>
+              <label className={labelCls}>{tr("Expected Delivery *")}</label>
               <input
                 type="date"
                 required
@@ -696,7 +706,7 @@ export default function ProcurementPage() {
             </div>
           </div>
           <div className="rounded-lg bg-slate-50 px-4 py-2.5 text-sm flex items-center justify-between border border-slate-200">
-            <span className="text-slate-600">Estimated PO Total</span>
+            <span className="text-slate-600">{tr("Estimated PO Total")}</span>
             <span className="font-bold text-slate-900 tabular-nums">
               {formatCurrency(
                 (Number(poForm.quantity) || 0) * (Number(poForm.unitPrice) || 0),
@@ -710,10 +720,12 @@ export default function ProcurementPage() {
               onClick={() => setPoModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Create Purchase Order
+              
+              {tr("Create Purchase Order")}
             </button>
           </div>
         </form>

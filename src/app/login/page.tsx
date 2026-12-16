@@ -1,6 +1,8 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useState } from "react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useRouter } from "next/navigation";
 import {
   HardHat,
@@ -96,7 +98,7 @@ export default function LoginPage() {
       <div className="relative hidden lg:col-span-7 lg:flex lg:flex-col lg:justify-between overflow-hidden bg-slate-950 p-12 text-white">
         <img
           src="/images/hero-construction.svg"
-          alt="Commercial construction site at golden hour"
+          alt={tr("Commercial construction site at golden hour")}
           className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-slate-950/40" />
@@ -108,36 +110,37 @@ export default function LoginPage() {
           <div>
             <p className="text-lg font-bold tracking-tight">BuildCore CMS</p>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-400">
-              Construction Management System
+              
+              {tr("Construction Management System")}
             </p>
           </div>
         </div>
 
         <div className="relative z-10 max-w-xl space-y-6">
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-white">
-            Every site, crew, material, and dollar in one centralized platform.
+            
+            {tr("Every site, crew, material, and dollar in one centralized platform.")}
           </h1>
           <p className="text-base text-slate-300 leading-relaxed">
-            Enterprise construction operations powered by PostgreSQL, role-based access
-            control, live stock tracking, daily labor attendance, payroll, and instant
-            PDF &amp; Excel reporting.
+            
+            {tr("Enterprise construction operations powered by PostgreSQL, role-based access control, live stock tracking, daily labor attendance, payroll, and instant PDF & Excel reporting.")}
           </p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
             <div className="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
               <Building2 className="h-5 w-5 text-amber-400" />
-              <p className="mt-2 text-sm font-semibold text-white">11 Modules</p>
-              <p className="text-xs text-slate-300">End-to-end site control</p>
+              <p className="mt-2 text-sm font-semibold text-white">{tr("11 Modules")}</p>
+              <p className="text-xs text-slate-300">{tr("End-to-end site control")}</p>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
               <ShieldCheck className="h-5 w-5 text-amber-400" />
-              <p className="mt-2 text-sm font-semibold text-white">8 RBAC Roles</p>
-              <p className="text-xs text-slate-300">Department permissions</p>
+              <p className="mt-2 text-sm font-semibold text-white">{tr("8 RBAC Roles")}</p>
+              <p className="text-xs text-slate-300">{tr("Department permissions")}</p>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
               <BarChart3 className="h-5 w-5 text-amber-400" />
-              <p className="mt-2 text-sm font-semibold text-white">PDF &amp; Excel</p>
-              <p className="text-xs text-slate-300">Instant audit exports</p>
+              <p className="mt-2 text-sm font-semibold text-white">{tr("PDF & Excel")}</p>
+              <p className="text-xs text-slate-300">{tr("Instant audit exports")}</p>
             </div>
           </div>
         </div>
@@ -146,6 +149,9 @@ export default function LoginPage() {
       {/* Right Auth Panel */}
       <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:col-span-5">
         <div className="mx-auto w-full max-w-md">
+          <div className="mb-4 flex justify-end">
+            <LanguageSwitcher />
+          </div>
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-slate-950">
               <HardHat className="h-5 w-5 stroke-[2.2]" />
@@ -153,7 +159,8 @@ export default function LoginPage() {
             <div>
               <p className="text-base font-bold text-slate-900">BuildCore CMS</p>
               <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-600">
-                Construction Management
+                
+                {tr("Construction Management")}
               </p>
             </div>
           </div>
@@ -178,7 +185,8 @@ export default function LoginPage() {
             {mode === "register" && (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Full Name
+                  
+                  {tr("Full Name")}
                 </label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -196,7 +204,8 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Username
+                
+                {tr("Username")}
               </label>
               <div className="relative">
                 <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -214,7 +223,8 @@ export default function LoginPage() {
             {mode === "register" && (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Work Email
+                  
+                  {tr("Work Email")}
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -232,7 +242,8 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Password
+                
+                {tr("Password")}
               </label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -264,7 +275,8 @@ export default function LoginPage() {
           <div className="mt-4 text-center text-xs text-slate-500">
             {mode === "login" ? (
               <>
-                Need a viewer account?{" "}
+                
+                {tr("Need a viewer account?")}{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -276,12 +288,14 @@ export default function LoginPage() {
                   }}
                   className="font-semibold text-amber-700 hover:underline cursor-pointer"
                 >
-                  Register here
+                  
+                  {tr("Register here")}
                 </button>
               </>
             ) : (
               <>
-                Already registered?{" "}
+                
+                {tr("Already registered?")}{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -293,7 +307,8 @@ export default function LoginPage() {
                   }}
                   className="font-semibold text-amber-700 hover:underline cursor-pointer"
                 >
-                  Sign in
+                  
+                  {tr("Sign in")}
                 </button>
               </>
             )}
@@ -302,7 +317,8 @@ export default function LoginPage() {
           {/* One-click RBAC Demo Role Selector */}
           <div className="mt-8 border-t border-slate-200 pt-6">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              Quick Role Preview (Password: Admin@1234)
+              
+              {tr("Quick Role Preview (Password: Admin@1234)")}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map((acct) => (

@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -174,7 +175,7 @@ export default function InventoryPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Inventory & Materials" />;
@@ -356,8 +357,8 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Inventory & Materials"
-        subtitle="Track material stock balances, stock-in/out movements, site requests, and project consumption."
+        title={tr("Inventory & Materials")}
+        subtitle={tr("Track material stock balances, stock-in/out movements, site requests, and project consumption.")}
         actions={
           canWrite ? (
             <>
@@ -367,7 +368,8 @@ export default function InventoryPage() {
                 className={btnSecondary}
               >
                 <ArrowDownToLine className="h-4 w-4 text-emerald-600" />
-                Stock In
+                
+                {tr("Stock In")}
               </button>
               <button
                 type="button"
@@ -375,7 +377,8 @@ export default function InventoryPage() {
                 className={btnSecondary}
               >
                 <ArrowUpFromLine className="h-4 w-4 text-rose-600" />
-                Stock Out
+                
+                {tr("Stock Out")}
               </button>
               <button
                 type="button"
@@ -393,7 +396,8 @@ export default function InventoryPage() {
                 className={btnSecondary}
               >
                 <ClipboardList className="h-4 w-4 text-amber-600" />
-                Request
+                
+                {tr("Request")}
               </button>
               <button
                 type="button"
@@ -401,7 +405,8 @@ export default function InventoryPage() {
                 className={btnPrimary}
               >
                 <Plus className="h-4 w-4" />
-                Register Material
+                
+                {tr("Register Material")}
               </button>
             </>
           ) : undefined
@@ -410,28 +415,28 @@ export default function InventoryPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Registered Materials"
+          title={tr("Registered Materials")}
           value={materials.length}
-          subtitle="Active warehouse SKUs"
+          subtitle={tr("Active warehouse SKUs")}
           icon={<Package className="h-5 w-5" />}
           tone="slate"
         />
         <KpiCard
-          title="Total Stock Value"
+          title={tr("Total Stock Value")}
           value={formatCompactCurrency(totalValue, sym)}
-          subtitle="At current unit cost"
+          subtitle={tr("At current unit cost")}
           icon={<DollarSign className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Low-Stock Alerts"
+          title={tr("Low-Stock Alerts")}
           value={lowStockCount}
-          subtitle="At or below min threshold"
+          subtitle={tr("At or below min threshold")}
           icon={<AlertTriangle className="h-5 w-5" />}
           tone={lowStockCount > 0 ? "rose" : "emerald"}
         />
         <KpiCard
-          title="Pending Requests"
+          title={tr("Pending Requests")}
           value={pendingReqCount}
           subtitle={`${requests.length} total site requests`}
           icon={<ClipboardList className="h-5 w-5" />}
@@ -458,7 +463,7 @@ export default function InventoryPage() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              {t.label}
+              {tr(t.label)}
             </button>
           ))}
         </div>
@@ -474,7 +479,8 @@ export default function InventoryPage() {
                   : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
-              Low Stock Only ({lowStockCount})
+              
+              {tr("Low Stock Only (")}{lowStockCount})
             </button>
             <div className="relative w-56">
               <Search className="pointer-events-none absolute left-3 top-2 h-4 w-4 text-slate-400" />
@@ -482,7 +488,7 @@ export default function InventoryPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search SKU or name..."
+                placeholder={tr("Search SKU or name...")}
                 className={`${inputCls} pl-9 py-1.5`}
               />
             </div>
@@ -496,14 +502,14 @@ export default function InventoryPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Material / SKU</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Supplier</th>
-                <th className="px-4 py-3 text-right">Stock Balance</th>
-                <th className="px-4 py-3 text-right">Min Level</th>
-                <th className="px-4 py-3 text-right">Unit Cost</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("Material / SKU")}</th>
+                <th className="px-4 py-3">{tr("Category")}</th>
+                <th className="px-4 py-3">{tr("Supplier")}</th>
+                <th className="px-4 py-3 text-right">{tr("Stock Balance")}</th>
+                <th className="px-4 py-3 text-right">{tr("Min Level")}</th>
+                <th className="px-4 py-3 text-right">{tr("Unit Cost")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -543,21 +549,23 @@ export default function InventoryPage() {
                           onClick={() => openTxModal("STOCK_IN", m.id)}
                           className="mr-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                         >
-                          + In
+                          
+                          {tr("+ In")}
                         </button>
                         <button
                           type="button"
                           onClick={() => openTxModal("STOCK_OUT", m.id)}
                           className="mr-1.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer"
                         >
-                          - Out
+                          
+                          {tr("- Out")}
                         </button>
                         {canDelete && (
                           <button
                             type="button"
                             onClick={() => deleteMaterial(m.id, m.name)}
                             className="inline-flex rounded-md p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                            title="Delete"
+                            title={tr("Delete")}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -578,12 +586,12 @@ export default function InventoryPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Date / Ref</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Material</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3 text-right">Quantity</th>
-                <th className="px-4 py-3 text-right">Total Value</th>
+                <th className="px-4 py-3">{tr("Date / Ref")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3">{tr("Material")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3 text-right">{tr("Quantity")}</th>
+                <th className="px-4 py-3 text-right">{tr("Total Value")}</th>
                 <th className="px-4 py-3">By</th>
               </tr>
             </thead>
@@ -629,14 +637,14 @@ export default function InventoryPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Request #</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Material</th>
-                <th className="px-4 py-3 text-right">Qty Requested</th>
-                <th className="px-4 py-3">Needed By</th>
-                <th className="px-4 py-3">Priority</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("Request #")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Material")}</th>
+                <th className="px-4 py-3 text-right">{tr("Qty Requested")}</th>
+                <th className="px-4 py-3">{tr("Needed By")}</th>
+                <th className="px-4 py-3">{tr("Priority")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -652,7 +660,8 @@ export default function InventoryPage() {
                   <td className="px-4 py-3">
                     <p className="font-medium text-slate-900">{r.materialName}</p>
                     <p className="text-xs text-slate-400">
-                      Available: {formatNumber(r.currentStock)} {r.unit}
+                      
+                      {tr("Available:")} {formatNumber(r.currentStock)} {r.unit}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-right font-bold tabular-nums">
@@ -676,14 +685,16 @@ export default function InventoryPage() {
                             onClick={() => updateRequestStatus(r.id, "Approved")}
                             className="rounded-md bg-sky-50 border border-sky-200 px-2 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100 cursor-pointer"
                           >
-                            Approve
+                            
+                            {tr("Approve")}
                           </button>
                           <button
                             type="button"
                             onClick={() => updateRequestStatus(r.id, "Rejected")}
                             className="rounded-md bg-rose-50 border border-rose-200 px-2 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
                           >
-                            Reject
+                            
+                            {tr("Reject")}
                           </button>
                         </>
                       )}
@@ -693,7 +704,8 @@ export default function InventoryPage() {
                           onClick={() => updateRequestStatus(r.id, "Fulfilled")}
                           className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                         >
-                          Issue Stock
+                          
+                          {tr("Issue Stock")}
                         </button>
                       )}
                     </td>
@@ -719,7 +731,7 @@ export default function InventoryPage() {
                     {u.projectName}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    {u.itemsCount} issue transaction(s)
+                    {u.itemsCount}  {tr("issue transaction(s)")}
                   </p>
                 </div>
                 <span className="text-sm font-bold text-amber-700 tabular-nums">
@@ -748,13 +760,13 @@ export default function InventoryPage() {
       {/* Register Material Modal */}
       <Modal
         open={matModal}
-        title="Register New Material"
+        title={tr("Register New Material")}
         onClose={() => setMatModal(false)}
       >
         <form onSubmit={saveMaterial} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className={labelCls}>Material Name *</label>
+              <label className={labelCls}>{tr("Material Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -764,7 +776,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>SKU (Auto if blank)</label>
+              <label className={labelCls}>{tr("SKU (Auto if blank)")}</label>
               <input
                 className={inputCls}
                 value={matForm.sku}
@@ -773,7 +785,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Category *</label>
+              <label className={labelCls}>{tr("Category *")}</label>
               <select
                 className={inputCls}
                 value={matForm.category}
@@ -781,27 +793,27 @@ export default function InventoryPage() {
                   setMatForm({ ...matForm, category: e.target.value })
                 }
               >
-                <option>Cement &amp; Concrete</option>
-                <option>Steel &amp; Rebar</option>
-                <option>Timber &amp; Formwork</option>
-                <option>MEP &amp; Electrical</option>
-                <option>Masonry</option>
-                <option>Finishing &amp; Glazing</option>
-                <option>Safety &amp; Hardware</option>
+                <option>{tr("Cement & Concrete")}</option>
+                <option>{tr("Steel & Rebar")}</option>
+                <option>{tr("Timber & Formwork")}</option>
+                <option>{tr("MEP & Electrical")}</option>
+                <option>{tr("Masonry")}</option>
+                <option>{tr("Finishing & Glazing")}</option>
+                <option>{tr("Safety & Hardware")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Unit *</label>
+              <label className={labelCls}>{tr("Unit *")}</label>
               <input
                 required
                 className={inputCls}
                 value={matForm.unit}
                 onChange={(e) => setMatForm({ ...matForm, unit: e.target.value })}
-                placeholder="Bags, Tons, Pieces, Meters"
+                placeholder={tr("Bags, Tons, Pieces, Meters")}
               />
             </div>
             <div>
-              <label className={labelCls}>Unit Cost ({sym})</label>
+              <label className={labelCls}>{tr("Unit Cost (")}{sym})</label>
               <input
                 type="number"
                 step="0.01"
@@ -815,7 +827,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Opening Stock</label>
+              <label className={labelCls}>{tr("Opening Stock")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -829,7 +841,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Min Stock Alert Level</label>
+              <label className={labelCls}>{tr("Min Stock Alert Level")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -843,7 +855,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Preferred Supplier</label>
+              <label className={labelCls}>{tr("Preferred Supplier")}</label>
               <select
                 className={inputCls}
                 value={matForm.supplierId}
@@ -851,7 +863,7 @@ export default function InventoryPage() {
                   setMatForm({ ...matForm, supplierId: e.target.value })
                 }
               >
-                <option value="">Select supplier</option>
+                <option value="">{tr("Select supplier")}</option>
                 {suppliers.map((s) => (
                   <option key={s.id} value={String(s.id)}>
                     {s.name}
@@ -860,7 +872,7 @@ export default function InventoryPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Warehouse Location</label>
+              <label className={labelCls}>{tr("Warehouse Location")}</label>
               <input
                 className={inputCls}
                 value={matForm.warehouseLocation}
@@ -876,7 +888,8 @@ export default function InventoryPage() {
               onClick={() => setMatModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
               {saving ? "Saving..." : "Register Material"}
@@ -897,7 +910,7 @@ export default function InventoryPage() {
       >
         <form onSubmit={saveTransaction} className="space-y-4">
           <div>
-            <label className={labelCls}>Material *</label>
+            <label className={labelCls}>{tr("Material *")}</label>
             <select
               required
               className={inputCls}
@@ -908,14 +921,14 @@ export default function InventoryPage() {
             >
               {materials.map((m) => (
                 <option key={m.id} value={String(m.id)}>
-                  {m.name} (Available: {formatNumber(m.currentStock)} {m.unit})
+                  {m.name}  {tr("(Available:")} {formatNumber(m.currentStock)} {m.unit})
                 </option>
               ))}
             </select>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Quantity *</label>
+              <label className={labelCls}>{tr("Quantity *")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -929,7 +942,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Date *</label>
+              <label className={labelCls}>{tr("Date *")}</label>
               <input
                 type="date"
                 required
@@ -952,7 +965,7 @@ export default function InventoryPage() {
               value={txForm.projectId}
               onChange={(e) => setTxForm({ ...txForm, projectId: e.target.value })}
             >
-              <option value="">Central Warehouse</option>
+              <option value="">{tr("Central Warehouse")}</option>
               {projects.map((p) => (
                 <option key={p.id} value={String(p.id)}>
                   {p.name}
@@ -961,18 +974,18 @@ export default function InventoryPage() {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Reference No (GRN / Issue Slip)</label>
+            <label className={labelCls}>{tr("Reference No (GRN / Issue Slip)")}</label>
             <input
               className={inputCls}
               value={txForm.referenceNo}
               onChange={(e) =>
                 setTxForm({ ...txForm, referenceNo: e.target.value })
               }
-              placeholder="Auto-generated if left blank"
+              placeholder={tr("Auto-generated if left blank")}
             />
           </div>
           <div>
-            <label className={labelCls}>Notes</label>
+            <label className={labelCls}>{tr("Notes")}</label>
             <textarea
               rows={2}
               className={inputCls}
@@ -986,7 +999,8 @@ export default function InventoryPage() {
               onClick={() => setTxModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
               {saving
@@ -1002,12 +1016,12 @@ export default function InventoryPage() {
       {/* Material Request Modal */}
       <Modal
         open={reqModal}
-        title="Create Site Material Request"
+        title={tr("Create Site Material Request")}
         onClose={() => setReqModal(false)}
       >
         <form onSubmit={saveRequest} className="space-y-4">
           <div>
-            <label className={labelCls}>Project *</label>
+            <label className={labelCls}>{tr("Project *")}</label>
             <select
               required
               className={inputCls}
@@ -1024,7 +1038,7 @@ export default function InventoryPage() {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Material *</label>
+            <label className={labelCls}>{tr("Material *")}</label>
             <select
               required
               className={inputCls}
@@ -1042,7 +1056,7 @@ export default function InventoryPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelCls}>Quantity *</label>
+              <label className={labelCls}>{tr("Quantity *")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -1056,7 +1070,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Needed By *</label>
+              <label className={labelCls}>{tr("Needed By *")}</label>
               <input
                 type="date"
                 required
@@ -1068,7 +1082,7 @@ export default function InventoryPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Priority</label>
+              <label className={labelCls}>{tr("Priority")}</label>
               <select
                 className={inputCls}
                 value={reqForm.priority}
@@ -1079,14 +1093,14 @@ export default function InventoryPage() {
                   })
                 }
               >
-                <option value="Low">Low</option>
-                <option value="Normal">Normal</option>
-                <option value="Urgent">Urgent</option>
+                <option value="Low">{tr("Low")}</option>
+                <option value="Normal">{tr("Normal")}</option>
+                <option value="Urgent">{tr("Urgent")}</option>
               </select>
             </div>
           </div>
           <div>
-            <label className={labelCls}>Notes</label>
+            <label className={labelCls}>{tr("Notes")}</label>
             <textarea
               rows={2}
               className={inputCls}
@@ -1100,10 +1114,12 @@ export default function InventoryPage() {
               onClick={() => setReqModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Submit Request
+              
+              {tr("Submit Request")}
             </button>
           </div>
         </form>

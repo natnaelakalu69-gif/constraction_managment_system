@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -172,7 +173,7 @@ export default function ProjectsPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Projects & Tasks" />;
@@ -394,8 +395,8 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Projects & Tasks"
-        subtitle="Manage construction sites, project managers, timelines, progress tracking, and task deadlines."
+        title={tr("Projects & Tasks")}
+        subtitle={tr("Manage construction sites, project managers, timelines, progress tracking, and task deadlines.")}
         actions={
           canWrite ? (
             <>
@@ -405,7 +406,8 @@ export default function ProjectsPage() {
                 className={btnSecondary}
               >
                 <CheckSquare className="h-4 w-4 text-amber-600" />
-                Add Task
+                
+                {tr("Add Task")}
               </button>
               <button
                 type="button"
@@ -413,7 +415,8 @@ export default function ProjectsPage() {
                 className={btnPrimary}
               >
                 <Plus className="h-4 w-4" />
-                New Project
+                
+                {tr("New Project")}
               </button>
             </>
           ) : undefined
@@ -422,28 +425,28 @@ export default function ProjectsPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Total Projects"
+          title={tr("Total Projects")}
           value={projects.length}
           subtitle={`${activeCount} active · ${completedCount} completed`}
           icon={<Building2 className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Portfolio Budget"
+          title={tr("Portfolio Budget")}
           value={formatCompactCurrency(totalBudget, sym)}
-          subtitle="Approved total contract value"
+          subtitle={tr("Approved total contract value")}
           icon={<Calendar className="h-5 w-5" />}
           tone="slate"
         />
         <KpiCard
-          title="Average Progress"
+          title={tr("Average Progress")}
           value={`${avgProgress}%`}
-          subtitle="Across all registered sites"
+          subtitle={tr("Across all registered sites")}
           icon={<CheckSquare className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Scheduled Tasks"
+          title={tr("Scheduled Tasks")}
           value={tasks.length}
           subtitle={`${tasks.filter((t) => t.status === "Completed").length} completed`}
           icon={<User className="h-5 w-5" />}
@@ -464,7 +467,8 @@ export default function ProjectsPage() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              Projects ({projects.length})
+              
+              {tr("Projects (")}{projects.length})
             </button>
             <button
               type="button"
@@ -475,7 +479,8 @@ export default function ProjectsPage() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              Tasks &amp; Deadlines ({tasks.length})
+              
+              {tr("Tasks & Deadlines (")}{tasks.length})
             </button>
           </div>
 
@@ -502,7 +507,7 @@ export default function ProjectsPage() {
               onChange={(e) => setTaskProjectFilter(e.target.value)}
               className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700"
             >
-              <option value="All">All Projects</option>
+              <option value="All">{tr("All Projects")}</option>
               {projects.map((p) => (
                 <option key={p.id} value={String(p.id)}>
                   {p.name}
@@ -535,7 +540,7 @@ export default function ProjectsPage() {
                     ? "bg-slate-900 text-white"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
-                aria-label="Grid view"
+                aria-label={tr("Grid view")}
               >
                 <LayoutGrid className="h-4 w-4" />
               </button>
@@ -547,7 +552,7 @@ export default function ProjectsPage() {
                     ? "bg-slate-900 text-white"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
-                aria-label="Table view"
+                aria-label={tr("Table view")}
               >
                 <List className="h-4 w-4" />
               </button>
@@ -560,8 +565,8 @@ export default function ProjectsPage() {
       {tab === "projects" &&
         (filteredProjects.length === 0 ? (
           <EmptyState
-            title="No matching projects"
-            description="Try adjusting your search or status filter, or register a new construction project."
+            title={tr("No matching projects")}
+            description={tr("Try adjusting your search or status filter, or register a new construction project.")}
             action={
               canWrite ? (
                 <button
@@ -569,7 +574,7 @@ export default function ProjectsPage() {
                   onClick={openCreateProject}
                   className={btnPrimary}
                 >
-                  <Plus className="h-4 w-4" /> Create Project
+                  <Plus className="h-4 w-4" />  {tr("Create Project")}
                 </button>
               ) : undefined
             }
@@ -606,25 +611,25 @@ export default function ProjectsPage() {
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div>
-                        <p className="text-slate-400">Project Manager</p>
+                        <p className="text-slate-400">{tr("Project Manager")}</p>
                         <p className="font-semibold text-slate-800 truncate">
                           {p.managerName}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-400">Target Completion</p>
+                        <p className="text-slate-400">{tr("Target Completion")}</p>
                         <p className="font-semibold text-slate-800 tabular-nums">
                           {formatDate(p.completionDate)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-400">Budget</p>
+                        <p className="text-slate-400">{tr("Budget")}</p>
                         <p className="font-semibold text-slate-900 tabular-nums">
                           {formatCompactCurrency(p.budgetNum, sym)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-400">Actual Spend</p>
+                        <p className="text-slate-400">{tr("Actual Spend")}</p>
                         <p className="font-semibold text-amber-700 tabular-nums">
                           {formatCompactCurrency(p.spentNum, sym)}
                         </p>
@@ -633,7 +638,7 @@ export default function ProjectsPage() {
 
                     <div>
                       <div className="mb-1 flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-600">Progress</span>
+                        <span className="font-medium text-slate-600">{tr("Progress")}</span>
                         <span className="font-bold text-slate-900 tabular-nums">
                           {p.progress}%
                         </span>
@@ -651,14 +656,14 @@ export default function ProjectsPage() {
 
                   <div className="flex items-center justify-between border-t border-slate-100 pt-3">
                     <span className="text-xs text-slate-500 tabular-nums">
-                      {p.workerCount} workers · {p.completedTasks}/{p.taskCount} tasks
+                      {p.workerCount}  {tr("workers ·")} {p.completedTasks}/{p.taskCount}  {tr("tasks")}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(p)}
                         className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
-                        title="View details"
+                        title={tr("View details")}
                       >
                         <Eye className="h-3.5 w-3.5" />
                       </button>
@@ -667,7 +672,7 @@ export default function ProjectsPage() {
                           type="button"
                           onClick={() => openEditProject(p)}
                           className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-amber-700 cursor-pointer"
-                          title="Edit project"
+                          title={tr("Edit project")}
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -677,7 +682,7 @@ export default function ProjectsPage() {
                           type="button"
                           onClick={() => deleteProject(p.id, p.name)}
                           className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                          title="Delete project"
+                          title={tr("Delete project")}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -693,14 +698,14 @@ export default function ProjectsPage() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="px-4 py-3">Project</th>
-                  <th className="px-4 py-3">Location</th>
-                  <th className="px-4 py-3">Manager</th>
-                  <th className="px-4 py-3">Timeline</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Progress</th>
-                  <th className="px-4 py-3 text-right">Budget</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3">{tr("Project")}</th>
+                  <th className="px-4 py-3">{tr("Location")}</th>
+                  <th className="px-4 py-3">{tr("Manager")}</th>
+                  <th className="px-4 py-3">{tr("Timeline")}</th>
+                  <th className="px-4 py-3">{tr("Status")}</th>
+                  <th className="px-4 py-3">{tr("Progress")}</th>
+                  <th className="px-4 py-3 text-right">{tr("Budget")}</th>
+                  <th className="px-4 py-3 text-right">{tr("Actions")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -740,7 +745,8 @@ export default function ProjectsPage() {
                         onClick={() => setSelectedProject(p)}
                         className="mr-2 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
                       >
-                        View
+                        
+                        {tr("View")}
                       </button>
                       {canWrite && (
                         <button
@@ -748,7 +754,8 @@ export default function ProjectsPage() {
                           onClick={() => openEditProject(p)}
                           className="mr-2 text-xs font-semibold text-amber-700 hover:underline cursor-pointer"
                         >
-                          Edit
+                          
+                          {tr("Edit")}
                         </button>
                       )}
                       {canDelete && (
@@ -757,7 +764,8 @@ export default function ProjectsPage() {
                           onClick={() => deleteProject(p.id, p.name)}
                           className="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
                         >
-                          Delete
+                          
+                          {tr("Delete")}
                         </button>
                       )}
                     </td>
@@ -774,13 +782,13 @@ export default function ProjectsPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Task</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Assignee</th>
-                <th className="px-4 py-3">Priority</th>
-                <th className="px-4 py-3">Due Date</th>
-                <th className="px-4 py-3">Status</th>
-                {canDelete && <th className="px-4 py-3 text-right">Action</th>}
+                <th className="px-4 py-3">{tr("Task")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Assignee")}</th>
+                <th className="px-4 py-3">{tr("Priority")}</th>
+                <th className="px-4 py-3">{tr("Due Date")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canDelete && <th className="px-4 py-3 text-right">{tr("Action")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -815,10 +823,10 @@ export default function ProjectsPage() {
                         }
                         className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800"
                       >
-                        <option value="Todo">Todo</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Review">Review</option>
-                        <option value="Completed">Completed</option>
+                        <option value="Todo">{tr("Todo")}</option>
+                        <option value="In Progress">{tr("In Progress")}</option>
+                        <option value="Review">{tr("Review")}</option>
+                        <option value="Completed">{tr("Completed")}</option>
                       </select>
                     ) : (
                       <StatusBadge status={t.status} />
@@ -831,7 +839,8 @@ export default function ProjectsPage() {
                         onClick={() => deleteTask(t.id)}
                         className={btnDanger}
                       >
-                        Delete
+                        
+                        {tr("Delete")}
                       </button>
                     </td>
                   )}
@@ -846,14 +855,14 @@ export default function ProjectsPage() {
       <Modal
         open={projectModal}
         title={editingProject ? "Edit Project" : "Create New Project"}
-        subtitle="Enter site details, manager assignment, timeline, and approved budget."
+        subtitle={tr("Enter site details, manager assignment, timeline, and approved budget.")}
         onClose={() => setProjectModal(false)}
         maxWidth="max-w-2xl"
       >
         <form onSubmit={saveProject} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Project Name *</label>
+              <label className={labelCls}>{tr("Project Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -863,7 +872,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Project Code (Auto if blank)</label>
+              <label className={labelCls}>{tr("Project Code (Auto if blank)")}</label>
               <input
                 className={inputCls}
                 disabled={Boolean(editingProject)}
@@ -873,7 +882,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Location *</label>
+              <label className={labelCls}>{tr("Location *")}</label>
               <input
                 required
                 className={inputCls}
@@ -883,22 +892,22 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Client / Owner</label>
+              <label className={labelCls}>{tr("Client / Owner")}</label>
               <input
                 className={inputCls}
                 value={form.clientName}
                 onChange={(e) => setForm({ ...form, clientName: e.target.value })}
-                placeholder="Client organization name"
+                placeholder={tr("Client organization name")}
               />
             </div>
             <div>
-              <label className={labelCls}>Project Manager</label>
+              <label className={labelCls}>{tr("Project Manager")}</label>
               <select
                 className={inputCls}
                 value={form.managerId}
                 onChange={(e) => setForm({ ...form, managerId: e.target.value })}
               >
-                <option value="">Unassigned</option>
+                <option value="">{tr("Unassigned")}</option>
                 {managers.map((m) => (
                   <option key={m.id} value={String(m.id)}>
                     {m.name} ({m.jobTitle || "Staff"})
@@ -907,7 +916,7 @@ export default function ProjectsPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Approved Budget ({sym})</label>
+              <label className={labelCls}>{tr("Approved Budget (")}{sym})</label>
               <input
                 type="number"
                 min="0"
@@ -919,7 +928,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Start Date *</label>
+              <label className={labelCls}>{tr("Start Date *")}</label>
               <input
                 type="date"
                 required
@@ -929,7 +938,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Completion Date *</label>
+              <label className={labelCls}>{tr("Completion Date *")}</label>
               <input
                 type="date"
                 required
@@ -941,7 +950,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Status</label>
+              <label className={labelCls}>{tr("Status")}</label>
               <select
                 className={inputCls}
                 value={form.status}
@@ -952,14 +961,14 @@ export default function ProjectsPage() {
                   })
                 }
               >
-                <option value="Planning">Planning</option>
-                <option value="Active">Active</option>
-                <option value="On Hold">On Hold</option>
-                <option value="Completed">Completed</option>
+                <option value="Planning">{tr("Planning")}</option>
+                <option value="Active">{tr("Active")}</option>
+                <option value="On Hold">{tr("On Hold")}</option>
+                <option value="Completed">{tr("Completed")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Site Cover Image</label>
+              <label className={labelCls}>{tr("Site Cover Image")}</label>
               <select
                 className={inputCls}
                 value={form.imageUrl}
@@ -967,7 +976,7 @@ export default function ProjectsPage() {
               >
                 {IMAGE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                    {tr(opt.label)}
                   </option>
                 ))}
               </select>
@@ -976,7 +985,8 @@ export default function ProjectsPage() {
 
           <div>
             <label className={labelCls}>
-              Progress Completion: {form.progress}%
+              
+              {tr("Progress Completion:")} {form.progress}%
             </label>
             <input
               type="range"
@@ -991,13 +1001,13 @@ export default function ProjectsPage() {
           </div>
 
           <div>
-            <label className={labelCls}>Scope &amp; Description</label>
+            <label className={labelCls}>{tr("Scope & Description")}</label>
             <textarea
               rows={3}
               className={inputCls}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Key deliverables, structural scope, or site notes..."
+              placeholder={tr("Key deliverables, structural scope, or site notes...")}
             />
           </div>
 
@@ -1007,7 +1017,8 @@ export default function ProjectsPage() {
               onClick={() => setProjectModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
               {saving
@@ -1041,25 +1052,25 @@ export default function ProjectsPage() {
             />
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-                <p className="text-[11px] text-slate-500">Status</p>
+                <p className="text-[11px] text-slate-500">{tr("Status")}</p>
                 <div className="mt-1">
                   <StatusBadge status={selectedProject.status} />
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-                <p className="text-[11px] text-slate-500">Budget</p>
+                <p className="text-[11px] text-slate-500">{tr("Budget")}</p>
                 <p className="mt-1 text-sm font-bold tabular-nums">
                   {formatCompactCurrency(selectedProject.budgetNum, sym)}
                 </p>
               </div>
               <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-                <p className="text-[11px] text-slate-500">Total Spent</p>
+                <p className="text-[11px] text-slate-500">{tr("Total Spent")}</p>
                 <p className="mt-1 text-sm font-bold text-amber-700 tabular-nums">
                   {formatCompactCurrency(selectedProject.spentNum, sym)}
                 </p>
               </div>
               <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-                <p className="text-[11px] text-slate-500">Material Issued</p>
+                <p className="text-[11px] text-slate-500">{tr("Material Issued")}</p>
                 <p className="mt-1 text-sm font-bold tabular-nums">
                   {formatCompactCurrency(selectedProject.materialUsageCost, sym)}
                 </p>
@@ -1072,9 +1083,9 @@ export default function ProjectsPage() {
 
             <div className="rounded-xl border border-slate-200 p-4">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span>Quick Progress Update</span>
+                <span>{tr("Quick Progress Update")}</span>
                 <span className="tabular-nums text-amber-700">
-                  {selectedProject.progress}% Complete
+                  {selectedProject.progress}{tr("% Complete")}
                 </span>
               </div>
               <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -1092,7 +1103,8 @@ export default function ProjectsPage() {
                       onClick={() => quickProgressUpdate(selectedProject, pct)}
                       className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-amber-500 hover:bg-amber-50 cursor-pointer tabular-nums"
                     >
-                      Set {pct}%
+                      
+                      {tr("Set")} {pct}%
                     </button>
                   ))}
                 </div>
@@ -1102,7 +1114,8 @@ export default function ProjectsPage() {
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Assigned Tasks
+                  
+                  {tr("Assigned Tasks")}
                 </h3>
                 {canWrite && (
                   <button
@@ -1114,7 +1127,8 @@ export default function ProjectsPage() {
                     }}
                     className="text-xs font-semibold text-amber-700 hover:underline cursor-pointer"
                   >
-                    + Add Task
+                    
+                    {tr("+ Add Task")}
                   </button>
                 )}
               </div>
@@ -1122,7 +1136,8 @@ export default function ProjectsPage() {
                 {tasks.filter((t) => t.projectId === selectedProject.id).length ===
                 0 ? (
                   <p className="p-4 text-xs text-slate-500">
-                    No tasks scheduled for this project yet.
+                    
+                    {tr("No tasks scheduled for this project yet.")}
                   </p>
                 ) : (
                   tasks
@@ -1135,7 +1150,7 @@ export default function ProjectsPage() {
                         <div>
                           <p className="font-semibold text-slate-800">{t.title}</p>
                           <p className="text-slate-500">
-                            {t.assigneeName} · Due {formatDate(t.dueDate)}
+                            {t.assigneeName}  {tr("· Due")} {formatDate(t.dueDate)}
                           </p>
                         </div>
                         <StatusBadge status={t.status} />
@@ -1151,12 +1166,12 @@ export default function ProjectsPage() {
       {/* Add Task Modal */}
       <Modal
         open={taskModal}
-        title="Schedule Project Task"
+        title={tr("Schedule Project Task")}
         onClose={() => setTaskModal(false)}
       >
         <form onSubmit={saveTask} className="space-y-4">
           <div>
-            <label className={labelCls}>Project *</label>
+            <label className={labelCls}>{tr("Project *")}</label>
             <select
               required
               className={inputCls}
@@ -1165,7 +1180,7 @@ export default function ProjectsPage() {
                 setTaskForm({ ...taskForm, projectId: e.target.value })
               }
             >
-              <option value="">Select project</option>
+              <option value="">{tr("Select project")}</option>
               {projects.map((p) => (
                 <option key={p.id} value={String(p.id)}>
                   {p.name}
@@ -1174,7 +1189,7 @@ export default function ProjectsPage() {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Task Title *</label>
+            <label className={labelCls}>{tr("Task Title *")}</label>
             <input
               required
               className={inputCls}
@@ -1185,7 +1200,7 @@ export default function ProjectsPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Assign Worker / Engineer</label>
+              <label className={labelCls}>{tr("Assign Worker / Engineer")}</label>
               <select
                 className={inputCls}
                 value={taskForm.assigneeEmployeeId}
@@ -1193,7 +1208,7 @@ export default function ProjectsPage() {
                   setTaskForm({ ...taskForm, assigneeEmployeeId: e.target.value })
                 }
               >
-                <option value="">Unassigned</option>
+                <option value="">{tr("Unassigned")}</option>
                 {employees.map((emp) => (
                   <option key={emp.id} value={String(emp.id)}>
                     {emp.fullName} ({emp.jobPosition})
@@ -1202,7 +1217,7 @@ export default function ProjectsPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Due Date *</label>
+              <label className={labelCls}>{tr("Due Date *")}</label>
               <input
                 type="date"
                 required
@@ -1214,7 +1229,7 @@ export default function ProjectsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Priority</label>
+              <label className={labelCls}>{tr("Priority")}</label>
               <select
                 className={inputCls}
                 value={taskForm.priority}
@@ -1225,14 +1240,14 @@ export default function ProjectsPage() {
                   })
                 }
               >
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-                <option value="Critical">Critical</option>
+                <option value="Low">{tr("Low")}</option>
+                <option value="Medium">{tr("Medium")}</option>
+                <option value="High">{tr("High")}</option>
+                <option value="Critical">{tr("Critical")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Initial Status</label>
+              <label className={labelCls}>{tr("Initial Status")}</label>
               <select
                 className={inputCls}
                 value={taskForm.status}
@@ -1243,15 +1258,15 @@ export default function ProjectsPage() {
                   })
                 }
               >
-                <option value="Todo">Todo</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Review">Review</option>
-                <option value="Completed">Completed</option>
+                <option value="Todo">{tr("Todo")}</option>
+                <option value="In Progress">{tr("In Progress")}</option>
+                <option value="Review">{tr("Review")}</option>
+                <option value="Completed">{tr("Completed")}</option>
               </select>
             </div>
           </div>
           <div>
-            <label className={labelCls}>Notes</label>
+            <label className={labelCls}>{tr("Notes")}</label>
             <textarea
               rows={2}
               className={inputCls}
@@ -1267,7 +1282,8 @@ export default function ProjectsPage() {
               onClick={() => setTaskModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
               {saving ? "Saving..." : "Create Task"}

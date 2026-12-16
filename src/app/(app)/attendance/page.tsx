@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -100,7 +101,7 @@ export default function AttendancePage() {
   }, [canRead, date, month]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Attendance Management" />;
@@ -195,8 +196,8 @@ export default function AttendancePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Attendance Management"
-        subtitle="Track daily check-ins, late arrivals, absences, overtime hours, and day-labor sheets."
+        title={tr("Attendance Management")}
+        subtitle={tr("Track daily check-ins, late arrivals, absences, overtime hours, and day-labor sheets.")}
         actions={
           <>
             <a
@@ -204,7 +205,8 @@ export default function AttendancePage() {
               className={btnSecondary}
             >
               <Download className="h-4 w-4 text-emerald-600" />
-              Export Monthly Excel
+              
+              {tr("Export Monthly Excel")}
             </a>
             {canWrite && tab === "daily" && (
               <button
@@ -223,30 +225,30 @@ export default function AttendancePage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Present"
+          title={tr("Present")}
           value={presentCount}
           subtitle={`Out of ${visibleDaily.length} listed workers`}
           icon={<UserCheck className="h-5 w-5" />}
           tone="emerald"
         />
         <KpiCard
-          title="Late Arrivals"
+          title={tr("Late Arrivals")}
           value={lateCount}
           subtitle={`Date: ${date}`}
           icon={<Clock className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Absent"
+          title={tr("Absent")}
           value={absentCount}
-          subtitle="Includes approved leave"
+          subtitle={tr("Includes approved leave")}
           icon={<UserX className="h-5 w-5" />}
           tone="rose"
         />
         <KpiCard
-          title="Overtime Hours"
+          title={tr("Overtime Hours")}
           value={`${totalOt.toFixed(1)} hrs`}
-          subtitle="Logged for selected date"
+          subtitle={tr("Logged for selected date")}
           icon={<CalendarCheck2 className="h-5 w-5" />}
           tone="sky"
         />
@@ -265,7 +267,8 @@ export default function AttendancePage() {
                   : "text-slate-600"
               }`}
             >
-              Daily Attendance Sheet
+              
+              {tr("Daily Attendance Sheet")}
             </button>
             <button
               type="button"
@@ -276,7 +279,8 @@ export default function AttendancePage() {
                   : "text-slate-600"
               }`}
             >
-              Monthly Summary Report
+              
+              {tr("Monthly Summary Report")}
             </button>
           </div>
           {tab === "daily" && (
@@ -289,7 +293,8 @@ export default function AttendancePage() {
                   : "border-slate-200 bg-white text-slate-600"
               }`}
             >
-              Day Labor Only
+              
+              {tr("Day Labor Only")}
             </button>
           )}
         </div>
@@ -323,13 +328,13 @@ export default function AttendancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Attendance Status</th>
-                <th className="px-4 py-3">Check-In / Out</th>
-                <th className="px-4 py-3 text-right">Overtime (Hrs)</th>
-                <th className="px-4 py-3">Notes</th>
+                <th className="px-4 py-3">{tr("Worker")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3">{tr("Attendance Status")}</th>
+                <th className="px-4 py-3">{tr("Check-In / Out")}</th>
+                <th className="px-4 py-3 text-right">{tr("Overtime (Hrs)")}</th>
+                <th className="px-4 py-3">{tr("Notes")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -415,14 +420,14 @@ export default function AttendancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker</th>
-                <th className="px-4 py-3">Department</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3 text-right">Present</th>
-                <th className="px-4 py-3 text-right">Late</th>
-                <th className="px-4 py-3 text-right">Absent</th>
-                <th className="px-4 py-3 text-right">Overtime</th>
-                <th className="px-4 py-3 text-right">Rate</th>
+                <th className="px-4 py-3">{tr("Worker")}</th>
+                <th className="px-4 py-3">{tr("Department")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3 text-right">{tr("Present")}</th>
+                <th className="px-4 py-3 text-right">{tr("Late")}</th>
+                <th className="px-4 py-3 text-right">{tr("Absent")}</th>
+                <th className="px-4 py-3 text-right">{tr("Overtime")}</th>
+                <th className="px-4 py-3 text-right">{tr("Rate")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

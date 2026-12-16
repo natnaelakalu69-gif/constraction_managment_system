@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -166,7 +167,7 @@ export default function FinancePage() {
   }, [canRead, month]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Finance & Expenses" />;
@@ -299,8 +300,8 @@ export default function FinancePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Finance, Expenses & Payroll"
-        subtitle="Monitor project budgets, material and labor costs, vendor payments, outstanding balances, and monthly payroll."
+        title={tr("Finance, Expenses & Payroll")}
+        subtitle={tr("Monitor project budgets, material and labor costs, vendor payments, outstanding balances, and monthly payroll.")}
         actions={
           canWrite ? (
             <>
@@ -323,7 +324,8 @@ export default function FinancePage() {
                 className={btnSecondary}
               >
                 <CreditCard className="h-4 w-4 text-emerald-600" />
-                Record Payment
+                
+                {tr("Record Payment")}
               </button>
               <button
                 type="button"
@@ -343,7 +345,8 @@ export default function FinancePage() {
                 className={btnPrimary}
               >
                 <Plus className="h-4 w-4" />
-                Log Expense
+                
+                {tr("Log Expense")}
               </button>
             </>
           ) : undefined
@@ -352,30 +355,30 @@ export default function FinancePage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Total Project Budgets"
+          title={tr("Total Project Budgets")}
           value={formatCompactCurrency(totalBudget, sym)}
           subtitle={`${budgets.length} funded projects`}
           icon={<Wallet className="h-5 w-5" />}
           tone="slate"
         />
         <KpiCard
-          title="Cumulative Expenses"
+          title={tr("Cumulative Expenses")}
           value={formatCompactCurrency(totalExpenses, sym)}
           subtitle={`${formatCompactCurrency(totalPaid, sym)} settled`}
           icon={<Receipt className="h-5 w-5" />}
           tone="amber"
         />
         <KpiCard
-          title="Outstanding Balances"
+          title={tr("Outstanding Balances")}
           value={formatCompactCurrency(outstanding, sym)}
-          subtitle="Unpaid vendor & labor payables"
+          subtitle={tr("Unpaid vendor & labor payables")}
           icon={<AlertCircle className="h-5 w-5" />}
           tone={outstanding > 0 ? "rose" : "emerald"}
         />
         <KpiCard
-          title="Client Payments Received"
+          title={tr("Client Payments Received")}
           value={formatCompactCurrency(clientIncoming, sym)}
-          subtitle="Cleared progress billings"
+          subtitle={tr("Cleared progress billings")}
           icon={<CreditCard className="h-5 w-5" />}
           tone="emerald"
         />
@@ -400,7 +403,7 @@ export default function FinancePage() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              {t.label}
+              {tr(t.label)}
             </button>
           ))}
         </div>
@@ -421,7 +424,8 @@ export default function FinancePage() {
                 className={btnSecondary}
               >
                 <RefreshCw className="h-3.5 w-3.5 text-amber-600" />
-                Calculate from Attendance
+                
+                {tr("Calculate from Attendance")}
               </button>
             )}
           </div>
@@ -434,14 +438,14 @@ export default function FinancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3 text-right">Budget</th>
-                <th className="px-4 py-3 text-right">Material</th>
-                <th className="px-4 py-3 text-right">Labor</th>
-                <th className="px-4 py-3 text-right">Total Spent</th>
-                <th className="px-4 py-3 text-right">Outstanding</th>
-                <th className="px-4 py-3 text-right">Remaining</th>
-                <th className="px-4 py-3">Utilization</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3 text-right">{tr("Budget")}</th>
+                <th className="px-4 py-3 text-right">{tr("Material")}</th>
+                <th className="px-4 py-3 text-right">{tr("Labor")}</th>
+                <th className="px-4 py-3 text-right">{tr("Total Spent")}</th>
+                <th className="px-4 py-3 text-right">{tr("Outstanding")}</th>
+                <th className="px-4 py-3 text-right">{tr("Remaining")}</th>
+                <th className="px-4 py-3">{tr("Utilization")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -501,14 +505,14 @@ export default function FinancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Expense #</th>
-                <th className="px-4 py-3">Project / Category</th>
-                <th className="px-4 py-3">Description</th>
-                <th className="px-4 py-3 text-right">Amount</th>
-                <th className="px-4 py-3 text-right">Paid</th>
-                <th className="px-4 py-3 text-right">Balance</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("Expense #")}</th>
+                <th className="px-4 py-3">{tr("Project / Category")}</th>
+                <th className="px-4 py-3">{tr("Description")}</th>
+                <th className="px-4 py-3 text-right">{tr("Amount")}</th>
+                <th className="px-4 py-3 text-right">{tr("Paid")}</th>
+                <th className="px-4 py-3 text-right">{tr("Balance")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -562,7 +566,8 @@ export default function FinancePage() {
                             onClick={() => markExpensePaid(ex.id)}
                             className="mr-1.5 rounded-md bg-emerald-600 px-2 py-1 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                           >
-                            Settle
+                            
+                            {tr("Settle")}
                           </button>
                         )}
                         {canDelete && (
@@ -590,13 +595,13 @@ export default function FinancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Payment #</th>
-                <th className="px-4 py-3">Direction</th>
-                <th className="px-4 py-3">Party / Vendor</th>
-                <th className="px-4 py-3">Project</th>
-                <th className="px-4 py-3">Method &amp; Ref</th>
-                <th className="px-4 py-3 text-right">Amount</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{tr("Payment #")}</th>
+                <th className="px-4 py-3">{tr("Direction")}</th>
+                <th className="px-4 py-3">{tr("Party / Vendor")}</th>
+                <th className="px-4 py-3">{tr("Project")}</th>
+                <th className="px-4 py-3">{tr("Method & Ref")}</th>
+                <th className="px-4 py-3 text-right">{tr("Amount")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -650,15 +655,15 @@ export default function FinancePage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Worker</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3 text-right">Days / OT</th>
-                <th className="px-4 py-3 text-right">Base Pay</th>
-                <th className="px-4 py-3 text-right">OT Pay</th>
-                <th className="px-4 py-3 text-right">Deductions</th>
-                <th className="px-4 py-3 text-right">Net Pay</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Action</th>}
+                <th className="px-4 py-3">{tr("Worker")}</th>
+                <th className="px-4 py-3">{tr("Type")}</th>
+                <th className="px-4 py-3 text-right">{tr("Days / OT")}</th>
+                <th className="px-4 py-3 text-right">{tr("Base Pay")}</th>
+                <th className="px-4 py-3 text-right">{tr("OT Pay")}</th>
+                <th className="px-4 py-3 text-right">{tr("Deductions")}</th>
+                <th className="px-4 py-3 text-right">{tr("Net Pay")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Action")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -668,8 +673,8 @@ export default function FinancePage() {
                     colSpan={9}
                     className="px-4 py-8 text-center text-xs text-slate-500"
                   >
-                    No payroll calculated for {month} yet. Click &ldquo;Calculate from
-                    Attendance&rdquo; above.
+                    
+                    {tr("No payroll calculated for")} {month}  {tr("yet. Click “Calculate from Attendance” above.")}
                   </td>
                 </tr>
               ) : (
@@ -710,7 +715,8 @@ export default function FinancePage() {
                             onClick={() => updatePayrollStatus(row.id, "Approved")}
                             className="rounded-md bg-sky-50 border border-sky-200 px-2 py-1 text-xs font-semibold text-sky-700 cursor-pointer"
                           >
-                            Approve
+                            
+                            {tr("Approve")}
                           </button>
                         )}
                         {row.status !== "Paid" && (
@@ -719,7 +725,8 @@ export default function FinancePage() {
                             onClick={() => updatePayrollStatus(row.id, "Paid")}
                             className="rounded-md bg-emerald-600 px-2 py-1 text-xs font-semibold text-white cursor-pointer"
                           >
-                            Mark Paid
+                            
+                            {tr("Mark Paid")}
                           </button>
                         )}
                       </td>
@@ -735,13 +742,13 @@ export default function FinancePage() {
       {/* Log Expense Modal */}
       <Modal
         open={expModal}
-        title="Log Project Expense"
+        title={tr("Log Project Expense")}
         onClose={() => setExpModal(false)}
       >
         <form onSubmit={saveExpense} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Project</label>
+              <label className={labelCls}>{tr("Project")}</label>
               <select
                 className={inputCls}
                 value={expForm.projectId}
@@ -749,7 +756,7 @@ export default function FinancePage() {
                   setExpForm({ ...expForm, projectId: e.target.value })
                 }
               >
-                <option value="">General Company Overhead</option>
+                <option value="">{tr("General Company Overhead")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -758,7 +765,7 @@ export default function FinancePage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Cost Category *</label>
+              <label className={labelCls}>{tr("Cost Category *")}</label>
               <select
                 className={inputCls}
                 value={expForm.category}
@@ -766,16 +773,16 @@ export default function FinancePage() {
                   setExpForm({ ...expForm, category: e.target.value })
                 }
               >
-                <option value="Material">Material</option>
-                <option value="Labor">Labor</option>
-                <option value="Equipment">Equipment</option>
-                <option value="Subcontractor">Subcontractor</option>
-                <option value="Overhead">Overhead</option>
+                <option value="Material">{tr("Material")}</option>
+                <option value="Labor">{tr("Labor")}</option>
+                <option value="Equipment">{tr("Equipment")}</option>
+                <option value="Subcontractor">{tr("Subcontractor")}</option>
+                <option value="Overhead">{tr("Overhead")}</option>
               </select>
             </div>
           </div>
           <div>
-            <label className={labelCls}>Description *</label>
+            <label className={labelCls}>{tr("Description *")}</label>
             <input
               required
               className={inputCls}
@@ -788,7 +795,7 @@ export default function FinancePage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Vendor / Payee</label>
+              <label className={labelCls}>{tr("Vendor / Payee")}</label>
               <input
                 className={inputCls}
                 value={expForm.vendorName}
@@ -798,7 +805,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Invoice / Receipt Ref</label>
+              <label className={labelCls}>{tr("Invoice / Receipt Ref")}</label>
               <input
                 className={inputCls}
                 value={expForm.receiptRef}
@@ -808,7 +815,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Total Amount ({sym}) *</label>
+              <label className={labelCls}>{tr("Total Amount (")}{sym}) *</label>
               <input
                 type="number"
                 min="0.01"
@@ -822,7 +829,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Amount Paid Now ({sym})</label>
+              <label className={labelCls}>{tr("Amount Paid Now (")}{sym})</label>
               <input
                 type="number"
                 min="0"
@@ -835,7 +842,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Expense Date</label>
+              <label className={labelCls}>{tr("Expense Date")}</label>
               <input
                 type="date"
                 required
@@ -853,10 +860,12 @@ export default function FinancePage() {
               onClick={() => setExpModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Save Expense
+              
+              {tr("Save Expense")}
             </button>
           </div>
         </form>
@@ -865,13 +874,13 @@ export default function FinancePage() {
       {/* Record Payment Modal */}
       <Modal
         open={payModal}
-        title="Record Payment"
+        title={tr("Record Payment")}
         onClose={() => setPayModal(false)}
       >
         <form onSubmit={savePayment} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Direction</label>
+              <label className={labelCls}>{tr("Direction")}</label>
               <select
                 className={inputCls}
                 value={payForm.direction}
@@ -882,12 +891,12 @@ export default function FinancePage() {
                   })
                 }
               >
-                <option value="Outgoing">Outgoing (Vendor / Expense)</option>
-                <option value="Incoming">Incoming (Client Payment)</option>
+                <option value="Outgoing">{tr("Outgoing (Vendor / Expense)")}</option>
+                <option value="Incoming">{tr("Incoming (Client Payment)")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Project</label>
+              <label className={labelCls}>{tr("Project")}</label>
               <select
                 className={inputCls}
                 value={payForm.projectId}
@@ -895,7 +904,7 @@ export default function FinancePage() {
                   setPayForm({ ...payForm, projectId: e.target.value })
                 }
               >
-                <option value="">General</option>
+                <option value="">{tr("General")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={String(p.id)}>
                     {p.name}
@@ -905,7 +914,7 @@ export default function FinancePage() {
             </div>
           </div>
           <div>
-            <label className={labelCls}>Client / Vendor Name *</label>
+            <label className={labelCls}>{tr("Client / Vendor Name *")}</label>
             <input
               required
               className={inputCls}
@@ -917,7 +926,7 @@ export default function FinancePage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelCls}>Amount ({sym}) *</label>
+              <label className={labelCls}>{tr("Amount (")}{sym}) *</label>
               <input
                 type="number"
                 step="0.01"
@@ -931,7 +940,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Method</label>
+              <label className={labelCls}>{tr("Method")}</label>
               <select
                 className={inputCls}
                 value={payForm.paymentMethod}
@@ -939,14 +948,14 @@ export default function FinancePage() {
                   setPayForm({ ...payForm, paymentMethod: e.target.value })
                 }
               >
-                <option>Bank Transfer</option>
-                <option>Check</option>
-                <option>Cash</option>
-                <option>Card</option>
+                <option>{tr("Bank Transfer")}</option>
+                <option>{tr("Check")}</option>
+                <option>{tr("Cash")}</option>
+                <option>{tr("Card")}</option>
               </select>
             </div>
             <div>
-              <label className={labelCls}>Date</label>
+              <label className={labelCls}>{tr("Date")}</label>
               <input
                 type="date"
                 required
@@ -959,7 +968,7 @@ export default function FinancePage() {
             </div>
           </div>
           <div>
-            <label className={labelCls}>Wire / Check Reference</label>
+            <label className={labelCls}>{tr("Wire / Check Reference")}</label>
             <input
               className={inputCls}
               value={payForm.referenceNo}
@@ -974,10 +983,12 @@ export default function FinancePage() {
               onClick={() => setPayModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Record Payment
+              
+              {tr("Record Payment")}
             </button>
           </div>
         </form>

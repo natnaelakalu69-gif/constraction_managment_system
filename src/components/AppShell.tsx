@@ -30,6 +30,8 @@ import {
   type PermissionAction,
 } from "@/lib/rbac";
 import { getInitials, resolveCurrencySymbol } from "@/lib/format";
+import { tr } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export interface ShellUser {
   id: number;
@@ -203,7 +205,7 @@ export function AppShell({
   };
 
   useEffect(() => {
-    setSidebarOpen(false);
+    queueMicrotask(() => setSidebarOpen(false));
   }, [pathname]);
 
   async function openNotifications() {
@@ -273,7 +275,8 @@ export function AppShell({
               BuildCore CMS
             </p>
             <p className="truncate text-[10px] font-semibold uppercase tracking-widest text-amber-400/90">
-              Construction Mgmt
+              
+              {tr("Construction Mgmt")}
             </p>
           </div>
         </Link>
@@ -281,7 +284,7 @@ export function AppShell({
           type="button"
           onClick={() => setSidebarOpen(false)}
           className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden cursor-pointer"
-          aria-label="Close sidebar"
+          aria-label={tr("Close sidebar")}
         >
           <X className="h-5 w-5" />
         </button>
@@ -297,7 +300,7 @@ export function AppShell({
           return (
             <div key={group.heading}>
               <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                {group.heading}
+                {tr(group.heading)}
               </p>
               <div className="space-y-0.5">
                 {visibleItems.map((item) => {
@@ -328,7 +331,7 @@ export function AppShell({
                             : "text-slate-400 group-hover:text-slate-200"
                         }`}
                       />
-                      <span className="truncate">{item.label}</span>
+                      <span className="truncate">{tr(item.label)}</span>
                     </Link>
                   );
                 })}
@@ -352,7 +355,7 @@ export function AppShell({
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            title="Sign out"
+            title={tr("Sign out")}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-700 hover:text-rose-300 transition cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
@@ -402,7 +405,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden cursor-pointer"
-                aria-label="Open menu"
+                aria-label={tr("Open menu")}
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -411,19 +414,21 @@ export function AppShell({
                   {settings.companyName}
                 </p>
                 <p className="truncate text-sm font-semibold text-slate-900">
-                  {activeNavItem?.label ?? "Construction Management"}
+                  {tr(activeNavItem?.label ?? "Construction Management")}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
+              <LanguageSwitcher />
               {can("reports", "read") && (
                 <Link
                   href="/reports"
                   className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-amber-600" />
-                  Export Reports
+                  
+                  {tr("Export Reports")}
                 </Link>
               )}
 
@@ -433,7 +438,7 @@ export function AppShell({
                   type="button"
                   onClick={openNotifications}
                   className="relative rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer"
-                  aria-label="Notifications"
+                  aria-label={tr("Notifications")}
                 >
                   <Bell className="h-4 w-4" />
                   {unreadCount > 0 && (
@@ -452,7 +457,8 @@ export function AppShell({
                     <div className="absolute right-0 z-40 mt-2 w-80 sm:w-96 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
                       <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                         <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                          System Alerts ({unreadCount} unread)
+                          
+                          {tr("System Alerts (")}{unreadCount}  {tr("unread)")}
                         </span>
                         {unreadCount > 0 && (
                           <button
@@ -461,14 +467,16 @@ export function AppShell({
                             className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:text-amber-700 cursor-pointer"
                           >
                             <CheckCheck className="h-3.5 w-3.5" />
-                            Mark all read
+                            
+                            {tr("Mark all read")}
                           </button>
                         )}
                       </div>
                       <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
                         {notifications.length === 0 ? (
                           <p className="px-4 py-8 text-center text-xs text-slate-400">
-                            No notifications yet.
+                            
+                            {tr("No notifications yet.")}
                           </p>
                         ) : (
                           notifications.map((n) => (

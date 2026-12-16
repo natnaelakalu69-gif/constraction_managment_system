@@ -1,9 +1,12 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useEffect, useState } from "react";
 import { Save, Database, Server, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/components/AppShell";
+import { useI18n } from "@/components/I18nProvider";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   DEFAULT_CURRENCY,
   DEFAULT_CURRENCY_SYMBOL,
@@ -22,6 +25,7 @@ import {
 export default function SettingsPage() {
   const router = useRouter();
   const { can } = useSession();
+  const { t } = useI18n();
   const canRead = can("settings", "read");
   const canWrite = can("settings", "write");
 
@@ -51,7 +55,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     if (!canRead) {
-      setLoading(false);
+      queueMicrotask(() => setLoading(false));
       return;
     }
     fetch("/api/settings")
@@ -114,8 +118,8 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="System Settings"
-        subtitle="Configure company details, payroll rules, currency formatting, and cloud deployment specifications."
+        title={tr("System Settings")}
+        subtitle={tr("Configure company details, payroll rules, currency formatting, and cloud deployment specifications.")}
       />
 
       <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-xs">
@@ -128,7 +132,8 @@ export default function SettingsPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Company &amp; Payroll Rules
+          
+          {tr("Company & Payroll Rules")}
         </button>
         <button
           type="button"
@@ -148,9 +153,17 @@ export default function SettingsPage() {
           onSubmit={handleSave}
           className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-6"
         >
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <label className={labelCls}>{t("settings.language")}</label>
+            <div className="flex flex-wrap items-center gap-3">
+              <LanguageSwitcher showIcon={false} />
+              <p className="text-xs text-slate-500">{t("settings.languageHint")}</p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className={labelCls}>Company Name *</label>
+              <label className={labelCls}>{tr("Company Name *")}</label>
               <input
                 required
                 disabled={!canWrite}
@@ -162,7 +175,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Contractor Registration / License #</label>
+              <label className={labelCls}>{tr("Contractor Registration / License #")}</label>
               <input
                 disabled={!canWrite}
                 className={inputCls}
@@ -173,7 +186,7 @@ export default function SettingsPage() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className={labelCls}>Company Tagline</label>
+              <label className={labelCls}>{tr("Company Tagline")}</label>
               <input
                 disabled={!canWrite}
                 className={inputCls}
@@ -182,7 +195,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Official Email *</label>
+              <label className={labelCls}>{tr("Official Email *")}</label>
               <input
                 type="email"
                 required
@@ -193,7 +206,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Headquarters Phone</label>
+              <label className={labelCls}>{tr("Headquarters Phone")}</label>
               <input
                 disabled={!canWrite}
                 className={inputCls}
@@ -202,7 +215,7 @@ export default function SettingsPage() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className={labelCls}>Headquarters Address</label>
+              <label className={labelCls}>{tr("Headquarters Address")}</label>
               <input
                 disabled={!canWrite}
                 className={inputCls}
@@ -211,7 +224,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Currency Code</label>
+              <label className={labelCls}>{tr("Currency Code")}</label>
               <select
                 disabled={!canWrite}
                 className={inputCls}
@@ -239,7 +252,7 @@ export default function SettingsPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Currency Symbol</label>
+              <label className={labelCls}>{tr("Currency Symbol")}</label>
               <input
                 disabled={!canWrite}
                 className={inputCls}
@@ -250,7 +263,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Standard Work Hours / Day</label>
+              <label className={labelCls}>{tr("Standard Work Hours / Day")}</label>
               <input
                 type="number"
                 min={4}
@@ -267,7 +280,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Overtime Pay Multiplier</label>
+              <label className={labelCls}>{tr("Overtime Pay Multiplier")}</label>
               <input
                 type="number"
                 step="0.05"
@@ -293,8 +306,8 @@ export default function SettingsPage() {
               }
               className="h-4 w-4 rounded border-slate-300 accent-amber-600"
             />
-            Automatically trigger notifications when material stock falls below
-            minimum threshold
+            
+            {tr("Automatically trigger notifications when material stock falls below minimum threshold")}
           </label>
 
           {canWrite && (
@@ -313,19 +326,22 @@ export default function SettingsPage() {
               <Database className="h-5 w-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">
-              1. Provision Neon PostgreSQL
+              
+              {tr("1. Provision Neon PostgreSQL")}
             </h3>
             <p className="text-xs leading-relaxed text-slate-600">
-              Create a project on <strong>neon.tech</strong> and copy the pooled
-              PostgreSQL connection string (ending in{" "}
+              
+              {tr("Create a project on")} <strong>neon.tech</strong>  {tr("and copy the pooled PostgreSQL connection string (ending in")}{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5">
                 ?sslmode=require
               </code>
-              ). This app automatically enables SSL in{" "}
+              
+              {tr("). This app automatically enables SSL in")}{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5">
                 src/db/index.ts
               </code>{" "}
-              whenever a Neon URL is detected.
+              
+              {tr("whenever a Neon URL is detected.")}
             </p>
           </div>
 
@@ -334,18 +350,22 @@ export default function SettingsPage() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">
-              2. Configure Environment
+              
+              {tr("2. Configure Environment")}
             </h3>
             <p className="text-xs leading-relaxed text-slate-600">
-              Set <code className="rounded bg-slate-100 px-1">DATABASE_URL</code>,{" "}
-              a strong 32+ char{" "}
-              <code className="rounded bg-slate-100 px-1">SESSION_SECRET</code>,
-              and <code className="rounded bg-slate-100 px-1">COOKIE_SECURE=true</code>{" "}
-              for HTTPS. Push tables with{" "}
+              
+              {tr("Set")} <code className="rounded bg-slate-100 px-1">DATABASE_URL</code>,{" "}
+              
+              {tr("a strong 32+ char")}{" "}
+              <code className="rounded bg-slate-100 px-1">SESSION_SECRET</code>{tr(", and")} <code className="rounded bg-slate-100 px-1">COOKIE_SECURE=true</code>{" "}
+              
+              {tr("for HTTPS. Push tables with")}{" "}
               <code className="rounded bg-slate-100 px-1">
                 npx drizzle-kit push --force
               </code>{" "}
-              and seed initial roles via{" "}
+              
+              {tr("and seed initial roles via")}{" "}
               <code className="rounded bg-slate-100 px-1">
                 npx tsx src/db/seed.ts
               </code>
@@ -358,15 +378,14 @@ export default function SettingsPage() {
               <Server className="h-5 w-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">
-              3. Deploy to Cloud / VPS
+              
+              {tr("3. Deploy to Cloud / VPS")}
             </h3>
             <p className="text-xs leading-relaxed text-slate-600">
-              Deploy directly to <strong>Vercel</strong>, <strong>Railway</strong>,
-              or a Linux VPS with PM2 + Nginx. Build with{" "}
-              <code className="rounded bg-slate-100 px-1">npm run build</code> and
-              start with{" "}
-              <code className="rounded bg-slate-100 px-1">npm run start</code>.
-              Verify uptime at{" "}
+              
+              {tr("Deploy directly to")} <strong>Vercel</strong>, <strong>{tr("Railway")}</strong>{tr(", or a Linux VPS with PM2 + Nginx. Build with")}{" "}
+              <code className="rounded bg-slate-100 px-1">npm run build</code>  {tr("and start with")}{" "}
+              <code className="rounded bg-slate-100 px-1">npm run start</code>{tr(". Verify uptime at")}{" "}
               <code className="rounded bg-slate-100 px-1">/api/health</code>.
             </p>
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { ShieldCheck, UserPlus, Save, Trash2 } from "lucide-react";
@@ -99,7 +100,7 @@ export default function UsersPage() {
   }, [canRead]);
 
   useEffect(() => {
-    loadData();
+    queueMicrotask(() => void loadData());
   }, [loadData]);
 
   if (!canRead) return <AccessDenied moduleName="Users & Permissions" />;
@@ -234,8 +235,8 @@ export default function UsersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Users & Permissions (RBAC)"
-        subtitle="Manage system user accounts, assign roles, and configure module-level access control."
+        title={tr("Users & Permissions (RBAC)")}
+        subtitle={tr("Manage system user accounts, assign roles, and configure module-level access control.")}
         actions={
           canWrite ? (
             <button
@@ -255,7 +256,8 @@ export default function UsersPage() {
               className={btnPrimary}
             >
               <UserPlus className="h-4 w-4" />
-              Add User Account
+              
+              {tr("Add User Account")}
             </button>
           ) : undefined
         }
@@ -271,7 +273,8 @@ export default function UsersPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          User Accounts ({users.length})
+          
+          {tr("User Accounts (")}{users.length})
         </button>
         <button
           type="button"
@@ -282,7 +285,8 @@ export default function UsersPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Roles &amp; Permissions Matrix ({roles.length})
+          
+          {tr("Roles & Permissions Matrix (")}{roles.length})
         </button>
       </div>
 
@@ -291,11 +295,11 @@ export default function UsersPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">User</th>
-                <th className="px-4 py-3">Job Title</th>
-                <th className="px-4 py-3">Assigned Role</th>
-                <th className="px-4 py-3">Status</th>
-                {canWrite && <th className="px-4 py-3 text-right">Actions</th>}
+                <th className="px-4 py-3">{tr("User")}</th>
+                <th className="px-4 py-3">{tr("Job Title")}</th>
+                <th className="px-4 py-3">{tr("Assigned Role")}</th>
+                <th className="px-4 py-3">{tr("Status")}</th>
+                {canWrite && <th className="px-4 py-3 text-right">{tr("Actions")}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -406,7 +410,7 @@ export default function UsersPage() {
                 <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
-                      {selectedRole.name} Permissions
+                      {selectedRole.name}  {tr("Permissions")}
                     </h2>
                     <p className="text-xs text-slate-500">
                       {selectedRole.description}
@@ -428,10 +432,10 @@ export default function UsersPage() {
                   <table className="w-full text-left text-sm">
                     <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                       <tr>
-                        <th className="px-5 py-3">System Module</th>
-                        <th className="px-5 py-3 text-center">Read</th>
-                        <th className="px-5 py-3 text-center">Create / Edit</th>
-                        <th className="px-5 py-3 text-center">Delete</th>
+                        <th className="px-5 py-3">{tr("System Module")}</th>
+                        <th className="px-5 py-3 text-center">{tr("Read")}</th>
+                        <th className="px-5 py-3 text-center">{tr("Create / Edit")}</th>
+                        <th className="px-5 py-3 text-center">{tr("Delete")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -446,7 +450,7 @@ export default function UsersPage() {
                         return (
                           <tr key={m.key} className="hover:bg-slate-50/70">
                             <td className="px-5 py-3 font-medium text-slate-900">
-                              {m.label}
+                              {tr(m.label)}
                             </td>
                             {(["read", "write", "delete"] as const).map((act) => (
                               <td key={act} className="px-5 py-3 text-center">
@@ -474,13 +478,13 @@ export default function UsersPage() {
       {/* Create User Modal */}
       <Modal
         open={userModal}
-        title="Create System User Account"
+        title={tr("Create System User Account")}
         onClose={() => setUserModal(false)}
       >
         <form onSubmit={createUser} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelCls}>Full Name *</label>
+              <label className={labelCls}>{tr("Full Name *")}</label>
               <input
                 required
                 className={inputCls}
@@ -489,7 +493,7 @@ export default function UsersPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Username *</label>
+              <label className={labelCls}>{tr("Username *")}</label>
               <input
                 required
                 minLength={3}
@@ -500,7 +504,7 @@ export default function UsersPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Work Email *</label>
+              <label className={labelCls}>{tr("Work Email *")}</label>
               <input
                 type="email"
                 required
@@ -510,7 +514,7 @@ export default function UsersPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Temporary Password *</label>
+              <label className={labelCls}>{tr("Temporary Password *")}</label>
               <input
                 type="password"
                 minLength={8}
@@ -518,11 +522,11 @@ export default function UsersPage() {
                 className={inputCls}
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="Min 8 characters"
+                placeholder={tr("Min 8 characters")}
               />
             </div>
             <div>
-              <label className={labelCls}>Role *</label>
+              <label className={labelCls}>{tr("Role *")}</label>
               <select
                 required
                 className={inputCls}
@@ -537,7 +541,7 @@ export default function UsersPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Job Title</label>
+              <label className={labelCls}>{tr("Job Title")}</label>
               <input
                 className={inputCls}
                 value={form.jobTitle}
@@ -545,7 +549,7 @@ export default function UsersPage() {
               />
             </div>
             <div>
-              <label className={labelCls}>Phone</label>
+              <label className={labelCls}>{tr("Phone")}</label>
               <input
                 className={inputCls}
                 value={form.phone}
@@ -559,10 +563,12 @@ export default function UsersPage() {
               onClick={() => setUserModal(false)}
               className={btnSecondary}
             >
-              Cancel
+              
+              {tr("Cancel")}
             </button>
             <button type="submit" disabled={saving} className={btnPrimary}>
-              Create User
+              
+              {tr("Create User")}
             </button>
           </div>
         </form>
