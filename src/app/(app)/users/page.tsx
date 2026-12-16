@@ -395,7 +395,7 @@ export default function UsersPage() {
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-bold text-slate-900">{r.name}</p>
                     <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
-                      {r.userCount} user{r.userCount === 1 ? "" : "s"}
+                      {r.userCount}  {tr("user")}{r.userCount === 1 ? "" : "s"}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">{r.description}</p>

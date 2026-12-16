@@ -409,7 +409,7 @@ export default function ReportsPage() {
                     {a.absent}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">
-                    {a.overtimeHours} hrs
+                    {a.overtimeHours}  {tr("hrs")}
                   </td>
                 </tr>
               ))}

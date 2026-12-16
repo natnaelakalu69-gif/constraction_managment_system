@@ -690,7 +690,7 @@ export default function FinancePage() {
                       <StatusBadge status={row.employmentType} />
                     </td>
                     <td className="px-4 py-3 text-right text-xs tabular-nums text-slate-600">
-                      {row.daysPresent}d · {Number(row.overtimeHours)}h OT
+                      {row.daysPresent}{tr("d ·")} {Number(row.overtimeHours)}{tr("h OT")}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">
                       {formatCurrency(row.basePay, sym)}

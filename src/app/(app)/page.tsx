@@ -422,7 +422,8 @@ export default function DashboardPage() {
                 href="/projects"
                 className="text-xs font-semibold text-amber-700 hover:underline"
               >
-                All Projects →
+                
+                {tr("All Projects →")}
               </Link>
             )}
           </div>
@@ -450,7 +451,7 @@ export default function DashboardPage() {
                         <MapPin className="h-3 w-3" /> {proj.location}
                       </span>
                       <span>·</span>
-                      <span>PM: {proj.managerName}</span>
+                      <span>{tr("PM:")} {proj.managerName}</span>
                     </p>
                   </div>
                 </div>
@@ -603,7 +604,8 @@ export default function DashboardPage() {
                 href="/projects"
                 className="text-xs font-semibold text-amber-700 hover:underline"
               >
-                Manage Tasks →
+                
+                {tr("Manage Tasks →")}
               </Link>
             )}
           </div>

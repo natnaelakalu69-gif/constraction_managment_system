@@ -16,6 +16,16 @@ export function LanguageSwitcher({
 }) {
   const { locale, setLocale, localeLabels, t } = useI18n();
 
+  function handleChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    const next = event.target.value as Locale;
+    // Persist the choice (cookie + localStorage) and reload so every screen,
+    // including server-rendered content, picks up the new language at once.
+    setLocale(next);
+    if (typeof window !== "undefined") {
+      window.location.reload();
+    }
+  }
+
   return (
     <label
       className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 ${className}`}
@@ -26,7 +36,7 @@ export function LanguageSwitcher({
       <select
         aria-label={t("common.language")}
         value={locale}
-        onChange={(e) => setLocale(e.target.value as Locale)}
+        onChange={handleChange}
         className="max-w-[7.5rem] cursor-pointer bg-transparent text-xs font-semibold text-slate-700 outline-none"
       >
         {LOCALES.map((code) => (

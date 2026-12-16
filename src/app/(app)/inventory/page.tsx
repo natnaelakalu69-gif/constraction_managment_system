@@ -592,7 +592,7 @@ export default function InventoryPage() {
                 <th className="px-4 py-3">{tr("Project")}</th>
                 <th className="px-4 py-3 text-right">{tr("Quantity")}</th>
                 <th className="px-4 py-3 text-right">{tr("Total Value")}</th>
-                <th className="px-4 py-3">By</th>
+                <th className="px-4 py-3">{tr("By")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -653,7 +653,8 @@ export default function InventoryPage() {
                   <td className="px-4 py-3 font-semibold text-slate-900 tabular-nums">
                     {r.requestNo}
                     <p className="text-xs font-normal text-slate-500">
-                      By {r.requestedBy}
+                      
+                      {tr("By")} {r.requestedBy}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-slate-700">{r.projectName}</td>

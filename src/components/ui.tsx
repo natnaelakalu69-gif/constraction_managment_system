@@ -196,7 +196,7 @@ export function ToastBanner({
         ) : (
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
         )}
-        <span className="flex-1">{toast.message}</span>
+        <span className="flex-1">{tr(toast.message)}</span>
         <button
           type="button"
           onClick={onClose}
@@ -240,7 +240,8 @@ export function AccessDenied({ moduleName }: { moduleName: string }) {
       <p className="mt-1.5 text-sm text-slate-500">
         
         {tr("Your current role does not have permission to view")}{" "}
-        <span className="font-semibold text-slate-800">{moduleName}</span>{tr(". Contact your Super Admin to update role permissions.")}
+        <span className="font-semibold text-slate-800">{tr(moduleName)}</span>
+        {tr(". Contact your Super Admin to update role permissions.")}
       </p>
     </div>
   );

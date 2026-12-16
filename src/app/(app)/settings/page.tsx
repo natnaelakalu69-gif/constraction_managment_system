@@ -144,7 +144,8 @@ export default function SettingsPage() {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          Neon PostgreSQL Deployment Guide
+          
+          {tr("Neon PostgreSQL Deployment Guide")}
         </button>
       </div>
 

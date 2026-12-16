@@ -403,7 +403,7 @@ export default function AttendancePage() {
                       />
                     ) : (
                       <span className="font-semibold tabular-nums">
-                        {r.overtimeHours}h
+                        {r.overtimeHours}{tr("h")}
                       </span>
                     )}
                   </td>
@@ -453,7 +453,7 @@ export default function AttendancePage() {
                     {m.absent}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">
-                    {m.overtimeHours} hrs
+                    {m.overtimeHours}  {tr("hrs")}
                   </td>
                   <td className="px-4 py-3 text-right font-bold tabular-nums text-slate-900">
                     {m.attendanceRate}%

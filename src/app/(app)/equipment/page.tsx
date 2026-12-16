@@ -372,7 +372,7 @@ export default function EquipmentPage() {
                     </p>
                   </td>
                   <td className="px-4 py-3 text-right font-semibold tabular-nums">
-                    {formatNumber(eq.usageHours)} h
+                    {formatNumber(eq.usageHours)}  {tr("h")}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums text-slate-700">
                     {formatCurrency(eq.dailyCost, sym)}/d

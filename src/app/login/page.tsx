@@ -177,7 +177,7 @@ export default function LoginPage() {
           {error && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <span>{tr(error)}</span>
             </div>
           )}
 
