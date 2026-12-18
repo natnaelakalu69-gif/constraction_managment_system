@@ -13,7 +13,6 @@ import {
   Wrench,
   AlertTriangle,
   ArrowUpRight,
-  Clock,
   MapPin,
   Plus,
 } from "lucide-react";
@@ -42,7 +41,6 @@ import {
 import {
   formatCompactCurrency,
   formatCurrency,
-  formatDate,
   formatNumber,
 } from "@/lib/format";
 import { projectImageSrc } from "@/lib/images";
@@ -546,8 +544,8 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Bottom Row: Low Stock Alerts & Upcoming Site Tasks */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {/* Bottom Row: Low Stock Alerts */}
+      <div className="grid grid-cols-1 gap-6">
         <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
             <h2 className="text-sm font-bold text-slate-900">
@@ -575,7 +573,7 @@ export default function DashboardPage() {
                       {m.name}
                     </p>
                     <p className="text-xs text-slate-500">
-                      {m.sku} · {m.warehouseLocation || "Main Yard"}
+                      {m.sku} A· {m.warehouseLocation || "Main Yard"}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
@@ -590,49 +588,6 @@ export default function DashboardPage() {
                 </div>
               ))
             )}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-sm font-bold text-slate-900">
-              
-              {tr("Priority Project Tasks")}
-            </h2>
-            {can("projects", "read") && (
-              <Link
-                href="/projects"
-                className="text-xs font-semibold text-amber-700 hover:underline"
-              >
-                
-                {tr("Manage Tasks →")}
-              </Link>
-            )}
-          </div>
-          <div className="divide-y divide-slate-100">
-            {data.recentTasks.slice(0, 5).map((t) => (
-              <div
-                key={t.id}
-                className="flex items-center justify-between gap-3 px-5 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-900">
-                    {t.title}
-                  </p>
-                  <p className="flex items-center gap-2 text-xs text-slate-500 truncate">
-                    <span>{t.projectName}</span>
-                    <span>·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> {formatDate(t.dueDate)}
-                    </span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <StatusBadge status={t.priority} />
-                  <StatusBadge status={t.status} />
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
